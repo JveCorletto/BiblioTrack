@@ -5,7 +5,8 @@ function loadMyData() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
         type: 'POST',
         url: api + 'UsuariosExternos/GetMyData',
         contentType: "Application/json",
@@ -31,7 +32,7 @@ function loadMyData() {
                 Swal.fire({
                     title: 'Error',
                     icon: "warning",
-                    html: data.mensaje,
+                    text: data.mensaje,
                     timer: 3000,
                     timerProgressBar: true,
                     didOpen: () => {
@@ -53,7 +54,9 @@ function loadGeneros(IdGenero) {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Catalogos/GetGeneros',
         contentType: "Application/json",
@@ -64,7 +67,7 @@ function loadGeneros(IdGenero) {
             if (data.resultado == 1) {
                 $("#Genero").html(null);
                 var html = "";
-                html += "<option value>Elija un Género</option>";
+                html += "<option value>Elija un GÃ©nero</option>";
                 $.each(data.datos, function () {
                     html += "<option value='" + this.idGenero + "'>" + this.genero + "</option>";
                 });
@@ -79,7 +82,7 @@ function loadGeneros(IdGenero) {
             }
             else {
                 var html = "";
-                html += "<option value='0'>" + data.mensaje + "</option>";
+                html += "<option value='0'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</option>";
                 $("#Genero").html(html);
             }
         }

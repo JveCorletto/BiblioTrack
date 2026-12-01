@@ -124,14 +124,14 @@ namespace SysBiblioteca.API.Controllers
                             Prestamos prestamo = iPrestamosService.getById(_prestamo.IdPrestamo);
                             if (prestamo != null)
                             {
-                                if (getStatus(prestamo.DiasPrestamo, prestamo.FechaPrestamo, prestamo.Entregado) == "Demorado")
+                                if (!LoanFineCalculator.TryCalculate(prestamo, DateTime.Today, out int diasExcedidos, out decimal penalizacion))
                                 {
-                                    DateTime fechaActual = DateTime.Now;
-                                    TimeSpan diferencia = fechaActual - prestamo.FechaPrestamo.Value;
-                                    int diasExcedidos = diferencia.Days;
+                                    _rp.Mensaje = "El préstamo no está entregado, ya fue finalizado o tiene datos de fecha o plazo inválidos.";
+                                    return Ok(_rp);
+                                }
 
-                                    double penalizacion = 0.5 * diasExcedidos;
-                                    penalizacion = Math.Max(0, penalizacion);
+                                if (diasExcedidos > 0)
+                                {
 
                                     _rp.Resultado = 2;
                                     _rp.Datos = new { 
@@ -148,7 +148,7 @@ namespace SysBiblioteca.API.Controllers
                                     iPrestamosService.MarkAsFinished(prestamo.IdPrestamo, user.IdUsuario);
 
                                     _rp.Resultado = 1;
-                                    _rp.Mensaje = "Pr&eacute;stamo finalizado con &eacute;xito";
+                                    _rp.Mensaje = "Préstamo finalizado con éxito";
                                     return Ok(_rp);
                                 }
                             }
@@ -204,12 +204,24 @@ namespace SysBiblioteca.API.Controllers
                             Prestamos prestamo = iPrestamosService.getById(_multa.IdPrestamo);
                             if (prestamo != null)
                             {
+                                if (!LoanFineCalculator.TryCalculate(prestamo, DateTime.Today, out int diasRetraso, out decimal monto) || diasRetraso == 0)
+                                {
+                                    _rp.Mensaje = "El préstamo no tiene una multa por retraso vigente.";
+                                    return Ok(_rp);
+                                }
+
+                                if (_multa.DiasRetraso != diasRetraso || _multa.Monto != monto)
+                                {
+                                    _rp.Mensaje = "El importe o los días de retraso cambiaron. Consulte nuevamente el préstamo antes de cobrar.";
+                                    return Ok(_rp);
+                                }
+
                                 Multas newMulta = new Multas {
                                     IdEstadoMulta = 3,
                                     IdPrestamo = prestamo.IdPrestamo,
                                     PagoFisico = true,
-                                    Monto = _multa.Monto,
-                                    DiasRetraso = _multa.DiasRetraso,
+                                    Monto = monto,
+                                    DiasRetraso = diasRetraso,
                                     FechaValidacion = DateTime.Now,
                                     IdUsuarioValidacion = user.IdUsuario
                                 };
@@ -220,7 +232,7 @@ namespace SysBiblioteca.API.Controllers
                                     iPrestamosService.MarkAsFinished(prestamo.IdPrestamo, user.IdUsuario);
 
                                     _rp.Resultado = 1;
-                                    _rp.Mensaje = "Pr&eacute;stamo finalizado con &eacute;xito";
+                                    _rp.Mensaje = "Préstamo finalizado con éxito";
                                     return Ok(_rp);
                                 }
                                 else

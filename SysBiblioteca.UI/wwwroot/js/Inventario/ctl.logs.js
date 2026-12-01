@@ -5,7 +5,9 @@ function loadAutores() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Libros/GetAutores',
         contentType: "Application/json",
@@ -40,7 +42,7 @@ function loadAutores() {
                 $("#tAutores").html(null);
                 var html = "";
                 html += "<tr>";
-                html += "   <td colspan='2'><center class='text-danger font-weight-bolder'>" + data.mensaje + "</center></td>";
+                html += "   <td colspan='2'><center class='text-danger font-weight-bolder'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</center></td>";
                 html += "</tr>";
                 $("#tAutores").append(html);
             }
@@ -55,7 +57,9 @@ function loadEditoriales() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Libros/GetEditoriales',
         contentType: "Application/json",
@@ -88,7 +92,7 @@ function loadEditoriales() {
                 $("#tEditoriales").html(null);
                 var html = "";
                 html += "<tr>";
-                html += "   <td colspan='2'><center class='text-danger font-weight-bolder'>" + data.mensaje + "</center></td>";
+                html += "   <td colspan='2'><center class='text-danger font-weight-bolder'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</center></td>";
                 html += "</tr>";
                 $("#tEditoriales").append(html);
             }
@@ -103,7 +107,9 @@ function loadGenerosLiterarios() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Libros/GetGeneros',
         contentType: "Application/json",
@@ -136,7 +142,7 @@ function loadGenerosLiterarios() {
                 $("#tGenerosLiterarios").html(null);
                 var html = "";
                 html += "<tr>";
-                html += "   <td colspan='2'><center class='text-danger font-weight-bolder'>" + data.mensaje + "</center></td>";
+                html += "   <td colspan='2'><center class='text-danger font-weight-bolder'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</center></td>";
                 html += "</tr>";
                 $("#tGenerosLiterarios").append(html);
             }

@@ -19,7 +19,7 @@
         var api = localStorage.getItem('apiURL');
         $("#frmAsiganciones").addClass('was-validated');
 
-        $.ajax({
+        BiblioTrackHttp.request({
             type: 'POST',
             url: api + 'Permisos/AddMenuToRol',
             contentType: "Application/json",
@@ -29,7 +29,7 @@
                     Swal.fire({
                         title: 'Exito',
                         icon: "success",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 2000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -44,7 +44,7 @@
                     Swal.fire({
                         title: 'Error',
                         icon: "warning",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 1000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -75,7 +75,7 @@ $("#btnEditAssign").click(function () {
     var api = localStorage.getItem('apiURL');
     $("#frmAsiganciones").addClass('was-validated');
 
-    $.ajax({
+    BiblioTrackHttp.request({
         type: 'POST',
         url: api + 'Permisos/PutMenu',
         contentType: "Application/json",
@@ -85,7 +85,7 @@ $("#btnEditAssign").click(function () {
                 Swal.fire({
                     title: 'Exito',
                     icon: "success",
-                    html: data.mensaje,
+                    text: data.mensaje,
                     timer: 2000,
                     timerProgressBar: true,
                     didOpen: () => {
@@ -100,7 +100,7 @@ $("#btnEditAssign").click(function () {
                 Swal.fire({
                     title: 'Error',
                     icon: "warning",
-                    html: data.mensaje,
+                    text: data.mensaje,
                     timer: 1000,
                     timerProgressBar: true,
                     didOpen: () => {
@@ -136,7 +136,7 @@ function removeMenu(id) {
             };
             var api = localStorage.getItem('apiURL');
 
-            $.ajax({
+            BiblioTrackHttp.request({
                 type: 'POST',
                 url: api + 'Permisos/RemoveMenuToRol',
                 contentType: "Application/json",
@@ -146,7 +146,7 @@ function removeMenu(id) {
                         Swal.fire({
                             title: 'Exito',
                             icon: "success",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 2000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -161,7 +161,7 @@ function removeMenu(id) {
                         Swal.fire({
                             title: 'Error',
                             icon: "warning",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 2000,
                             timerProgressBar: true,
                             didOpen: () => {

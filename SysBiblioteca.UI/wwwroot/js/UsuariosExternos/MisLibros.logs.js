@@ -5,7 +5,9 @@ function loadMyBooks() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Prestamos/GetMyBooks',
         contentType: "Application/json",
@@ -25,7 +27,7 @@ function loadMyBooks() {
                     html += "   <td><center>" + this.autores + "</td>";
                     html += "   <td><center>" + this.diasPrestamo + "</center></td>";
                     html += "   <td><center>" + this.fechaPrestamo + "</td>";
-                    html += "   <td class='text-center font-weight-bolder'>" + getStatusBadge(this.estado) + "</td>"; // Utiliza la función para obtener el badge
+                    html += "   <td class='text-center font-weight-bolder'>" + getStatusBadge(this.estado) + "</td>"; // Utiliza la funciÃ³n para obtener el badge
                     html += "</tr>";
                     $("#tMyBooks").append(html);
                 });
@@ -46,7 +48,7 @@ function loadMyBooks() {
                 $("#tMyBooks").html(null);
                 var html = "";
                 html += "<tr>";
-                html += "   <td colspan='5'><center class='text-danger font-weight-bolder'>" + data.mensaje + "</center></td>";
+                html += "   <td colspan='5'><center class='text-danger font-weight-bolder'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</center></td>";
                 html += "</tr>";
                 $("#tMyBooks").append(html);
             }
@@ -54,7 +56,7 @@ function loadMyBooks() {
     });
 }
 
-// Función para obtener el badge según el estado devuelto por la API
+// FunciÃ³n para obtener el badge segÃºn el estado devuelto por la API
 function getStatusBadge(estado) {
     if (estado === 'A tiempo') {
         return '<span class="badge bg-success text-white">A tiempo</span>';

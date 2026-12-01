@@ -6,7 +6,9 @@ function loadActivos() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Seguridad/GetRoles',
         contentType: "Application/json",
@@ -24,7 +26,7 @@ function loadActivos() {
                     html += "   <td>" + this.fechaCreacion + "</td>";
                     html += "   <td width='175'>";
                     html += "       <center>";
-                    html += "           <button type='button' title='Edición de Rol' class='btn btn-primary' onclick='getRol(" + this.idRol + ", true)' data-toggle='modal' data-target='#staticRol'><i class='fas fa-edit'></i></button>";
+                    html += "           <button type='button' title='EdiciÃ³n de Rol' class='btn btn-primary' onclick='getRol(" + this.idRol + ", true)' data-toggle='modal' data-target='#staticRol'><i class='fas fa-edit'></i></button>";
                     html += "           <button type='button' title='Desactivar' class='btn btn-danger' onclick='deactivateRol(" + this.idRol + ")'><i class='fas fa-times'></i></button>";
                     html += "       </center>";
                     html += "   </td>";
@@ -40,7 +42,7 @@ function loadActivos() {
                 $("#tActivos").html(null);
                 var html = "";
                 html += "<tr>";
-                html += "   <td colspan='9'><center class='text-danger font-weight-bolder'>" + data.mensaje + "</center></td>";
+                html += "   <td colspan='3'><center class='text-danger font-weight-bolder'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</center></td>";
                 html += "</tr>";
                 $("#tActivos").append(html);
             }
@@ -56,7 +58,9 @@ function loadInactivos() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Seguridad/GetRolesInactivos',
         contentType: "Application/json",
@@ -89,7 +93,7 @@ function loadInactivos() {
                 $("#tInactivos").html(null);
                 var html = "";
                 html += "<tr>";
-                html += "   <td colspan='9'><center class='text-danger font-weight-bolder'>" + data.mensaje + "</center></td>";
+                html += "   <td colspan='3'><center class='text-danger font-weight-bolder'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</center></td>";
                 html += "</tr>";
                 $("#tInactivos").append(html);
             }

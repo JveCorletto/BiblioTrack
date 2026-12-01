@@ -17,15 +17,19 @@ $(document).ready(function () {
 });
 
 function validateVista() {
+    if (!localStorage.getItem("UserToken")) {
+        window.location = "/";
+        return;
+    }
     var api = localStorage.getItem('apiURL');
     var pkg = {
         Token: localStorage.getItem("UserToken"),
         URL: window.location.hash.replace('#', '')
     };
 
-    $.ajax({
+    BiblioTrackHttp.request({
         type: 'POST',
-        url: api + 'Authentication/GetMenu',
+        url: api + 'Authentication/ValidateView',
         contentType: "Application/json",
         data: JSON.stringify(pkg),
         success: function (data) {
@@ -41,6 +45,9 @@ function validateVista() {
             else {
                 window.location = "../../../";
             }
+        },
+        error: function (data) {
+            $('#mainContainer').empty().append($('<p>', { class: 'text-danger', text: BiblioTrackHttp.message(data) }));
         }
     });
 }

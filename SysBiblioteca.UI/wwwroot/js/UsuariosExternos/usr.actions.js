@@ -11,7 +11,7 @@ $('#btnModify').click(function () {
             };
             var api = localStorage.getItem('apiURL');
 
-            $.ajax({
+            BiblioTrackHttp.request({
                 type: 'POST',
                 url: api + 'UsuariosExternos/ChangeMyPassword',
                 contentType: "Application/json",
@@ -21,7 +21,7 @@ $('#btnModify').click(function () {
                         Swal.fire({
                             title: 'Exito',
                             icon: "success",
-                            html: data.message,
+                            text: data.mensaje,
                             timer: 5000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -35,7 +35,7 @@ $('#btnModify').click(function () {
                         Swal.fire({
                             title: 'Error',
                             icon: "warning",
-                            html: data.message,
+                            text: data.mensaje,
                             timer: 5000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -45,16 +45,7 @@ $('#btnModify').click(function () {
                     }
                 },
                 error: function (data) {
-                    Swal.fire({
-                        title: 'Error',
-                        icon: "warning",
-                        html: "Ocurrió un error, intente nuevamente",
-                        timer: 5000,
-                        timerProgressBar: true,
-                        didOpen: () => {
-                            Swal.showLoading();
-                        },
-                    });
+                    BiblioTrackHttp.showError(data);
                 }
             });
         }
@@ -107,7 +98,7 @@ $('#btnSaveChanges').click(function () {
             };
             var api = localStorage.getItem('apiURL');
 
-            $.ajax({
+            BiblioTrackHttp.request({
                 type: 'POST',
                 url: api + 'UsuariosExternos/UpdateMyData',
                 contentType: "Application/json",
@@ -117,7 +108,7 @@ $('#btnSaveChanges').click(function () {
                         Swal.fire({
                             title: 'Exito',
                             icon: "success",
-                            html: data.message,
+                            text: data.mensaje,
                             timer: 5000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -131,7 +122,7 @@ $('#btnSaveChanges').click(function () {
                         Swal.fire({
                             title: 'Error',
                             icon: "warning",
-                            html: data.message,
+                            text: data.mensaje,
                             timer: 5000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -141,16 +132,7 @@ $('#btnSaveChanges').click(function () {
                     }
                 },
                 error: function (data) {
-                    Swal.fire({
-                        title: 'Error',
-                        icon: "warning",
-                        html: "Ocurrió un error, intente nuevamente",
-                        timer: 5000,
-                        timerProgressBar: true,
-                        didOpen: () => {
-                            Swal.showLoading();
-                        },
-                    });
+                    BiblioTrackHttp.showError(data);
                 }
             });
         }
@@ -158,7 +140,7 @@ $('#btnSaveChanges').click(function () {
             Swal.fire({
                 title: 'Validacion',
                 icon: "warning",
-                html: 'La Fecha de Nacimiento debe de tener el formato de dd/mm/aaaa y la edad debe ser mayor a 18 años.',
+                html: 'La Fecha de Nacimiento debe de tener el formato de dd/mm/aaaa y la edad debe ser mayor a 18 aÃ±os.',
                 timer: 5000,
                 timerProgressBar: true,
                 didOpen: () => {

@@ -188,7 +188,7 @@ namespace SysBiblioteca.API.Controllers
                                 });
 
                                 _rp.Resultado = 1;
-                                _rp.Mensaje = "Autor modificado con &eacute;xito";
+                                _rp.Mensaje = "Autor modificado con éxito";
                                 return Ok(_rp);
                             }
                             else
@@ -247,7 +247,7 @@ namespace SysBiblioteca.API.Controllers
                                 iAutoresService.Update(autor);
 
                                 _rp.Resultado = 1;
-                                _rp.Mensaje = "Autor creado con &eacute;xito";
+                                _rp.Mensaje = "Autor creado con éxito";
                                 return Ok(_rp);
                             }
                             else
@@ -312,7 +312,7 @@ namespace SysBiblioteca.API.Controllers
                                 }
                                 catch (Exception ex)
                                 {
-                                    _rp.Mensaje = "No se ha podido eliminar al autor selccionado. Parece que existen libros asignados a &eacute;l";
+                                    _rp.Mensaje = "No se ha podido eliminar al autor selccionado. Parece que existen libros asignados a él";
                                     return Ok(_rp);
                                 }
                             }
@@ -489,7 +489,7 @@ namespace SysBiblioteca.API.Controllers
                                     Editorial = _editoriales.Editorial
                                 });
                                 _rp.Resultado = 1;
-                                _rp.Mensaje = "Editorial creada con &eacute;xito";
+                                _rp.Mensaje = "Editorial creada con éxito";
                                 return Ok(_rp);
                             }
                             else
@@ -548,7 +548,7 @@ namespace SysBiblioteca.API.Controllers
                                 iEditorialesService.Update(editorial);
 
                                 _rp.Resultado = 1;
-                                _rp.Mensaje = "Editorial creada con &eacute;xito";
+                                _rp.Mensaje = "Editorial creada con éxito";
                                 return Ok(_rp);
                             }
                             else
@@ -559,7 +559,7 @@ namespace SysBiblioteca.API.Controllers
                         }
                         else
                         {
-                            _rp.Mensaje = "El usuario no tiene permisos de edici&iacute;n en esta pantalla.";
+                            _rp.Mensaje = "El usuario no tiene permisos de edición en esta pantalla.";
                             return Ok(_rp);
                         }
                     }
@@ -608,7 +608,7 @@ namespace SysBiblioteca.API.Controllers
                                     iEditorialesService.Delete(editorial);
 
                                     _rp.Resultado = 1;
-                                    _rp.Mensaje = "Editorial eliminada con &eacute;xito";
+                                    _rp.Mensaje = "Editorial eliminada con éxito";
                                     return Ok(_rp);
                                 }
                                 catch (Exception ex)
@@ -625,7 +625,7 @@ namespace SysBiblioteca.API.Controllers
                         }
                         else
                         {
-                            _rp.Mensaje = "El usuario no tiene permisos de eliminaci&iacute;n en esta pantalla.";
+                            _rp.Mensaje = "El usuario no tiene permisos de eliminación en esta pantalla.";
                             return Ok(_rp);
                         }
                     }
@@ -790,13 +790,13 @@ namespace SysBiblioteca.API.Controllers
                                     Genero = _generos.Genero
                                 });
 
-                                _rp.Mensaje = "G&eacute;nero literario agregado correctamente";
+                                _rp.Mensaje = "Género literario agregado correctamente";
                                 _rp.Resultado = 1;
                                 return Ok(_rp);
                             }
                             else
                             {
-                                _rp.Mensaje = "Ya existe un este G&eacute;nero literario en el sistema";
+                                _rp.Mensaje = "Ya existe un este Género literario en el sistema";
                                 return Ok(_rp);
                             }
                         }
@@ -849,13 +849,13 @@ namespace SysBiblioteca.API.Controllers
                                 genero.Genero = _generos.Genero;
                                 iGenerosLiterariosService.Update(genero);
 
-                                _rp.Mensaje = "G&eacute;nero literario modificado correctamente";
+                                _rp.Mensaje = "Género literario modificado correctamente";
                                 _rp.Resultado = 1;
                                 return Ok(_rp);
                             }
                             else
                             {
-                                _rp.Mensaje = "No se pudo modificar el G&eacute;nero literario en el sistema, intente nuevamente";
+                                _rp.Mensaje = "No se pudo modificar el Género literario en el sistema, intente nuevamente";
                                 return Ok(_rp);
                             }
                         }
@@ -909,19 +909,19 @@ namespace SysBiblioteca.API.Controllers
                                 {
                                     iGenerosLiterariosService.Delete(genero);
 
-                                    _rp.Mensaje = "G&eacute;nero literario eliminado correctamente";
+                                    _rp.Mensaje = "Género literario eliminado correctamente";
                                     _rp.Resultado = 1;
                                     return Ok(_rp);
                                 }
                                 catch (Exception)
                                 {
-                                    _rp.Mensaje = "No se pudo eliminar el G&eacute;nero literario seleccionado, parece que ya fue agregado a algun libro";
+                                    _rp.Mensaje = "No se pudo eliminar el Género literario seleccionado, parece que ya fue agregado a algun libro";
                                     return Ok(_rp);
                                 }
                             }
                             else
                             {
-                                _rp.Mensaje = "No se pudo modificar el G&eacute;nero literario en el sistema, intente nuevamente";
+                                _rp.Mensaje = "No se pudo modificar el Género literario en el sistema, intente nuevamente";
                                 return Ok(_rp);
                             }
                         }
@@ -1406,7 +1406,7 @@ namespace SysBiblioteca.API.Controllers
                         }
                         else
                         {
-                            _rp.Mensaje = "El usuario no tiene permisos de edici&oacute;n en ésta pantalla.";
+                            _rp.Mensaje = "El usuario no tiene permisos de edición en ésta pantalla.";
                             return Ok(_rp);
                         }
                     }
@@ -1454,7 +1454,7 @@ namespace SysBiblioteca.API.Controllers
                             });
 
                             _rp.Resultado = 1;
-                            _rp.Mensaje = "Se agreg&oacute; correctamente el autor al libro";
+                            _rp.Mensaje = "Se agregó correctamente el autor al libro";
                             return Ok(_rp);
                         }
                         else
@@ -1506,7 +1506,7 @@ namespace SysBiblioteca.API.Controllers
                                 iAutoresLibrosService.Delete(autorLibro);
 
                                 _rp.Resultado = 1;
-                                _rp.Mensaje = "Se elimin&oacute; correctamente el autor del libro";
+                                _rp.Mensaje = "Se eliminó correctamente el autor del libro";
                                 return Ok(_rp);
                             }
                             else
@@ -1517,7 +1517,7 @@ namespace SysBiblioteca.API.Controllers
                         }
                         else
                         {
-                            _rp.Mensaje = "El usuario no tiene permisos de eliminaci&oacute;n en esta pantalla.";
+                            _rp.Mensaje = "El usuario no tiene permisos de eliminación en esta pantalla.";
                             return Ok(_rp);
                         }
                     }
@@ -1565,7 +1565,7 @@ namespace SysBiblioteca.API.Controllers
                             });
 
                             _rp.Resultado = 1;
-                            _rp.Mensaje = "Se agreg&oacute; correctamente el g&eacute;nero al libro";
+                            _rp.Mensaje = "Se agregó correctamente el género al libro";
                             return Ok(_rp);
                         }
                         else
@@ -1617,7 +1617,7 @@ namespace SysBiblioteca.API.Controllers
                                 iGenerosLibrosService.Delete(generoLibro);
 
                                 _rp.Resultado = 1;
-                                _rp.Mensaje = "Se elimin&oacute; correctamente el g&eacute;nero del libro";
+                                _rp.Mensaje = "Se eliminó correctamente el género del libro";
                                 return Ok(_rp);
                             }
                             else
@@ -1628,7 +1628,7 @@ namespace SysBiblioteca.API.Controllers
                         }
                         else
                         {
-                            _rp.Mensaje = "El usuario no tiene permisos de eliminaci&oacute;n en esta pantalla.";
+                            _rp.Mensaje = "El usuario no tiene permisos de eliminación en esta pantalla.";
                             return Ok(_rp);
                         }
                     }
@@ -1675,7 +1675,7 @@ namespace SysBiblioteca.API.Controllers
                                 iLibrosService.Activate(_libro.IdLibro);
 
                                 _rp.Resultado = 1;
-                                _rp.Mensaje = "Se activ&oacute; correctamente el libro";
+                                _rp.Mensaje = "Se activó correctamente el libro";
                                 return Ok(_rp);
                             }
                             else
@@ -1686,7 +1686,7 @@ namespace SysBiblioteca.API.Controllers
                         }
                         else
                         {
-                            _rp.Mensaje = "El usuario no tiene permisos de edici&oacute;n en esta pantalla.";
+                            _rp.Mensaje = "El usuario no tiene permisos de edición en esta pantalla.";
                             return Ok(_rp);
                         }
                     }
@@ -1733,7 +1733,7 @@ namespace SysBiblioteca.API.Controllers
                                 iLibrosService.deactivate(_libro.IdLibro);
 
                                 _rp.Resultado = 1;
-                                _rp.Mensaje = "Se desactiv&oacute; correctamente el libro";
+                                _rp.Mensaje = "Se desactivó correctamente el libro";
                                 return Ok(_rp);
                             }
                             else
@@ -1744,7 +1744,7 @@ namespace SysBiblioteca.API.Controllers
                         }
                         else
                         {
-                            _rp.Mensaje = "El usuario no tiene permisos de edici&oacute;n en esta pantalla.";
+                            _rp.Mensaje = "El usuario no tiene permisos de edición en esta pantalla.";
                             return Ok(_rp);
                         }
                     }

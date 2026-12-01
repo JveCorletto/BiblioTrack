@@ -20,7 +20,7 @@ var KTLogin = function () {
                     password: {
                         validators: {
                             notEmpty: {
-                                message: 'La contrase�a es requerida'
+                                message: 'La contraseña es requerida'
                             }
                         }
                     }
@@ -89,13 +89,19 @@ function logIn() {
         Contrasenia: $("#Contrasenia").val().trim()
     }
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
         type: 'POST',
         url: api + 'Authentication/LogIn',
         contentType: 'Application/json',
         data: JSON.stringify(obj),
         success: function (data) {
             if (data.resultado == 1) {
+                if (!data.datos.token || !data.datos.usuario || !data.datos.rol) {
+                    BiblioTrackHttp.showError({ responseJSON: { mensaje: "La respuesta de inicio de sesión está incompleta." } });
+                    $('#kt_login_signin_submit').prop('disabled', false);
+                    return;
+                }
                 swal.fire({
                     text: data.mensaje,
                     icon: "success",
@@ -107,13 +113,13 @@ function logIn() {
                 }).then(function () {
                     KTUtil.scrollTop();
 
-                    localStorage.setItem('UserToken', data.datos.token);
+                    var token = data.datos.token;
                     var logUser = {
                         Usuario: data.datos.usuario,
                         Rol: data.datos.rol
                     };
 
-                    $.ajax({
+                    BiblioTrackHttp.request({
                         type: 'POST',
                         url: '/activateSesion',
                         contentType: "Application/json",
@@ -121,13 +127,19 @@ function logIn() {
                         crossDomain: true,
                         success: function (data) {
                             if (data.resultado == 1) {
+                                localStorage.setItem('UserToken', token);
                                 localStorage.setItem('User', logUser.Usuario);
                                 window.location = "/setProfile"
                             }
                             else {
-                                alertify.error(data.mensaje);
+                                localStorage.removeItem("UserToken");
+                                localStorage.removeItem("User");
+                                BiblioTrackHttp.showError({ responseJSON: data });
                                 $("#kt_login_signin_submit").prop('disabled', false);
                             }
+                        },
+                        error: function (data) {
+                            localStorage.removeItem('UserToken'); localStorage.removeItem('User'); $('#kt_login_signin_submit').prop('disabled', false); BiblioTrackHttp.showError(data);
                         }
                     });
                 });
@@ -147,17 +159,7 @@ function logIn() {
             }
         },
         error: function (data) {
-            swal.fire({
-                text: data.mensaje,
-                icon: "error",
-                buttonsStyling: false,
-                confirmButtonText: "Aceptar.",
-                customClass: {
-                    confirmButton: "btn font-weight-bold btn-light-primary"
-                }
-            }).then(function () {
-                KTUtil.scrollTop();
-            });
+            BiblioTrackHttp.showError(data);
             $('#kt_login_signin_submit').prop('disabled', false);
         }
     })

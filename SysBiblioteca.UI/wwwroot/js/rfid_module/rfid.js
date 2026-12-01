@@ -29,7 +29,8 @@ function getInfo(CodigoEjemplar) {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
         type: 'POST',
         url: api + 'Ejemplares/GetScannedEjemplar',
         contentType: "Application/json",
@@ -139,30 +140,19 @@ function getInfo(CodigoEjemplar) {
                 Swal.fire({
                     title: 'Error',
                     icon: "warning",
-                    html: data.mensaje,
+                    text: data.mensaje,
                     timer: 2000,
                     timerProgressBar: true,
                     didOpen: () => {
                         Swal.showLoading();
                     },
                 }).then(function () {
-                    windows.close();
+                    window.close();
                 });
             }
         },
-        error: function(data) {
-            Swal.fire({
-                title: 'Error',
-                icon: "warning",
-                html: data.mensaje,
-                timer: 2000,
-                timerProgressBar: true,
-                didOpen: () => {
-                    Swal.showLoading();
-                },
-            }).then(function () {
-                windows.close();
-            });
+        error: function (data) {
+            BiblioTrackHttp.showError(data).then(function () { window.close(); });
         }
     });
 }
@@ -174,7 +164,8 @@ function resetFormUser() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
         type: 'POST',
         url: api + 'Prestamos/GetUserForLoans',
         contentType: "Application/json",
@@ -207,7 +198,7 @@ function resetFormUser() {
                 $("#tUsuarios").html(null);
                 var html = "";
                 html += "<tr>";
-                html += "   <td colspan='6'><center class='text-danger font-weight-bolder'>" + data.mensaje + "</center></td>";
+                html += "   <td colspan='6'><center class='text-danger font-weight-bolder'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</center></td>";
                 html += "</tr>";
                 $("#tUsuarios").append(html);
             }

@@ -5,7 +5,9 @@ function loadSecciones() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Inventario/GetSecciones',
         contentType: "Application/json",
@@ -43,7 +45,7 @@ function loadSecciones() {
                 $("#tSecciones").html(null);
                 var html = "";
                 html += "<tr>";
-                html += "   <td colspan='2'><center class='text-danger font-weight-bolder'>" + data.mensaje + "</center></td>";
+                html += "   <td colspan='2'><center class='text-danger font-weight-bolder'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</center></td>";
                 html += "</tr>";
                 $("#tSecciones").append(html);
             }
@@ -60,7 +62,9 @@ function loadEstanterias(IdSeccion) {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Inventario/GetEstanterias',
         contentType: "Application/json",
@@ -99,7 +103,7 @@ function loadEstanterias(IdSeccion) {
 
                 var html = "";
                 html += "<tr>";
-                html += "   <td colspan='2'><center class='text-danger font-weight-bolder'>" + data.mensaje + "</center></td>";
+                html += "   <td colspan='2'><center class='text-danger font-weight-bolder'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</center></td>";
                 html += "</tr>";
                 $("#tEstanterias").append(html);
             }
@@ -116,7 +120,9 @@ function loadNiveles(IdEstanteria) {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Inventario/GetNiveles',
         contentType: "Application/json",
@@ -155,7 +161,7 @@ function loadNiveles(IdEstanteria) {
 
                 var html = "";
                 html += "<tr>";
-                html += "   <td colspan='2'><center class='text-danger font-weight-bolder'>" + data.mensaje + "</center></td>";
+                html += "   <td colspan='2'><center class='text-danger font-weight-bolder'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</center></td>";
                 html += "</tr>";
                 $("#tNiveles").append(html);
             }

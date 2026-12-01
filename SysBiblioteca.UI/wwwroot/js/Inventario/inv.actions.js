@@ -9,7 +9,7 @@ $('#btnSaveSeccion').click(function () {
         };
         var api = localStorage.getItem('apiURL');
 
-        $.ajax({
+        BiblioTrackHttp.request({
             type: 'POST',
             url: api + 'Inventario/CreateSeccion',
             contentType: "Application/json",
@@ -19,7 +19,7 @@ $('#btnSaveSeccion').click(function () {
                     Swal.fire({
                         title: 'Exito',
                         icon: "success",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 5000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -34,7 +34,7 @@ $('#btnSaveSeccion').click(function () {
                     Swal.fire({
                         title: 'Error',
                         icon: "warning",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 5000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -44,16 +44,7 @@ $('#btnSaveSeccion').click(function () {
                 }
             },
             error: function (data) {
-                Swal.fire({
-                    title: 'Error',
-                    icon: "warning",
-                    html: "Ocurrió un error, intente nuevamente",
-                    timer: 5000,
-                    timerProgressBar: true,
-                    didOpen: () => {
-                        Swal.showLoading();
-                    },
-                });
+                BiblioTrackHttp.showError(data);
             }
         });
     }
@@ -82,7 +73,7 @@ $('#btnEditSeccion').click(function () {
         };
         var api = localStorage.getItem('apiURL');
 
-        $.ajax({
+        BiblioTrackHttp.request({
             type: 'POST',
             url: api + 'Inventario/UpdateSeccion',
             contentType: "Application/json",
@@ -92,7 +83,7 @@ $('#btnEditSeccion').click(function () {
                     Swal.fire({
                         title: 'Exito',
                         icon: "success",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 5000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -107,7 +98,7 @@ $('#btnEditSeccion').click(function () {
                     Swal.fire({
                         title: 'Error',
                         icon: "warning",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 5000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -117,16 +108,7 @@ $('#btnEditSeccion').click(function () {
                 }
             },
             error: function (data) {
-                Swal.fire({
-                    title: 'Error',
-                    icon: "warning",
-                    html: "Ocurrió un error, intente nuevamente",
-                    timer: 5000,
-                    timerProgressBar: true,
-                    didOpen: () => {
-                        Swal.showLoading();
-                    },
-                });
+                BiblioTrackHttp.showError(data);
             }
         });
     }
@@ -153,7 +135,8 @@ function getSeccion(IdSeccion, action) {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
         type: 'POST',
         url: api + 'Inventario/GetSeccion',
         contentType: "Application/json",
@@ -181,7 +164,7 @@ function getSeccion(IdSeccion, action) {
                 Swal.fire({
                     title: 'Error',
                     icon: "warning",
-                    html: data.mensaje,
+                    text: data.mensaje,
                     timer: 1000,
                     timerProgressBar: true,
                     didOpen: () => {
@@ -222,7 +205,7 @@ function deleteSeccion(IdSeccion) {
             };
             var api = localStorage.getItem('apiURL');
 
-            $.ajax({
+            BiblioTrackHttp.request({
                 type: 'POST',
                 url: api + 'Inventario/DeleteSeccion',
                 contentType: "Application/json",
@@ -232,7 +215,7 @@ function deleteSeccion(IdSeccion) {
                         Swal.fire({
                             title: 'Exito',
                             icon: "success",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 2000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -247,7 +230,7 @@ function deleteSeccion(IdSeccion) {
                         Swal.fire({
                             title: 'Error',
                             icon: "warning",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 2000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -274,7 +257,7 @@ $('#btnSaveEstanteria').click(function () {
         };
         var api = localStorage.getItem('apiURL');
 
-        $.ajax({
+        BiblioTrackHttp.request({
             type: 'POST',
             url: api + 'Inventario/CreateEstanteria',
             contentType: "Application/json",
@@ -284,7 +267,7 @@ $('#btnSaveEstanteria').click(function () {
                     Swal.fire({
                         title: 'Exito',
                         icon: "success",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 5000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -299,7 +282,7 @@ $('#btnSaveEstanteria').click(function () {
                     Swal.fire({
                         title: 'Error',
                         icon: "warning",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 5000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -309,16 +292,7 @@ $('#btnSaveEstanteria').click(function () {
                 }
             },
             error: function (data) {
-                Swal.fire({
-                    title: 'Error',
-                    icon: "warning",
-                    html: "Ocurrió un error, intente nuevamente",
-                    timer: 5000,
-                    timerProgressBar: true,
-                    didOpen: () => {
-                        Swal.showLoading();
-                    },
-                });
+                BiblioTrackHttp.showError(data);
             }
         });
     }
@@ -348,7 +322,7 @@ $('#btnEditEstanteria').click(function () {
         };
         var api = localStorage.getItem('apiURL');
 
-        $.ajax({
+        BiblioTrackHttp.request({
             type: 'POST',
             url: api + 'Inventario/UpdateEstanteria',
             contentType: "Application/json",
@@ -358,7 +332,7 @@ $('#btnEditEstanteria').click(function () {
                     Swal.fire({
                         title: 'Exito',
                         icon: "success",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 5000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -373,7 +347,7 @@ $('#btnEditEstanteria').click(function () {
                     Swal.fire({
                         title: 'Error',
                         icon: "warning",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 5000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -383,16 +357,7 @@ $('#btnEditEstanteria').click(function () {
                 }
             },
             error: function (data) {
-                Swal.fire({
-                    title: 'Error',
-                    icon: "warning",
-                    html: "Ocurrió un error, intente nuevamente",
-                    timer: 5000,
-                    timerProgressBar: true,
-                    didOpen: () => {
-                        Swal.showLoading();
-                    },
-                });
+                BiblioTrackHttp.showError(data);
             }
         });
     }
@@ -419,7 +384,8 @@ function getEstanteria(IdEstanteria, action) {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
         type: 'POST',
         url: api + 'Inventario/GetEstanteria',
         contentType: "Application/json",
@@ -447,7 +413,7 @@ function getEstanteria(IdEstanteria, action) {
                 Swal.fire({
                     title: 'Error',
                     icon: "warning",
-                    html: data.mensaje,
+                    text: data.mensaje,
                     timer: 1000,
                     timerProgressBar: true,
                     didOpen: () => {
@@ -488,7 +454,7 @@ function deleteEstanteria(IdEstanteria) {
             };
             var api = localStorage.getItem('apiURL');
 
-            $.ajax({
+            BiblioTrackHttp.request({
                 type: 'POST',
                 url: api + 'Inventario/DeleteEstanteria',
                 contentType: "Application/json",
@@ -498,7 +464,7 @@ function deleteEstanteria(IdEstanteria) {
                         Swal.fire({
                             title: 'Exito',
                             icon: "success",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 2000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -513,7 +479,7 @@ function deleteEstanteria(IdEstanteria) {
                         Swal.fire({
                             title: 'Error',
                             icon: "warning",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 2000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -540,7 +506,7 @@ $('#btnSaveNivel').click(function () {
         };
         var api = localStorage.getItem('apiURL');
 
-        $.ajax({
+        BiblioTrackHttp.request({
             type: 'POST',
             url: api + 'Inventario/CreateNivel',
             contentType: "Application/json",
@@ -550,7 +516,7 @@ $('#btnSaveNivel').click(function () {
                     Swal.fire({
                         title: 'Exito',
                         icon: "success",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 5000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -565,7 +531,7 @@ $('#btnSaveNivel').click(function () {
                     Swal.fire({
                         title: 'Error',
                         icon: "warning",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 5000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -575,16 +541,7 @@ $('#btnSaveNivel').click(function () {
                 }
             },
             error: function (data) {
-                Swal.fire({
-                    title: 'Error',
-                    icon: "warning",
-                    html: "Ocurrió un error, intente nuevamente",
-                    timer: 5000,
-                    timerProgressBar: true,
-                    didOpen: () => {
-                        Swal.showLoading();
-                    },
-                });
+                BiblioTrackHttp.showError(data);
             }
         });
     }
@@ -614,7 +571,7 @@ $('#btnEditNivel').click(function () {
         };
         var api = localStorage.getItem('apiURL');
 
-        $.ajax({
+        BiblioTrackHttp.request({
             type: 'POST',
             url: api + 'Inventario/UpdateNivel',
             contentType: "Application/json",
@@ -624,7 +581,7 @@ $('#btnEditNivel').click(function () {
                     Swal.fire({
                         title: 'Exito',
                         icon: "success",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 5000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -639,7 +596,7 @@ $('#btnEditNivel').click(function () {
                     Swal.fire({
                         title: 'Error',
                         icon: "warning",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 5000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -649,16 +606,7 @@ $('#btnEditNivel').click(function () {
                 }
             },
             error: function (data) {
-                Swal.fire({
-                    title: 'Error',
-                    icon: "warning",
-                    html: "Ocurrió un error, intente nuevamente",
-                    timer: 5000,
-                    timerProgressBar: true,
-                    didOpen: () => {
-                        Swal.showLoading();
-                    },
-                });
+                BiblioTrackHttp.showError(data);
             }
         });
     }
@@ -685,7 +633,8 @@ function getNivel(IdNivel) {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
         type: 'POST',
         url: api + 'Inventario/GetNivel',
         contentType: "Application/json",
@@ -706,7 +655,7 @@ function getNivel(IdNivel) {
                 Swal.fire({
                     title: 'Error',
                     icon: "warning",
-                    html: data.mensaje,
+                    text: data.mensaje,
                     timer: 1000,
                     timerProgressBar: true,
                     didOpen: () => {
@@ -747,7 +696,7 @@ function deleteNivel(IdNivel) {
             };
             var api = localStorage.getItem('apiURL');
 
-            $.ajax({
+            BiblioTrackHttp.request({
                 type: 'POST',
                 url: api + 'Inventario/DeleteNivel',
                 contentType: "Application/json",
@@ -757,7 +706,7 @@ function deleteNivel(IdNivel) {
                         Swal.fire({
                             title: 'Exito',
                             icon: "success",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 2000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -772,7 +721,7 @@ function deleteNivel(IdNivel) {
                         Swal.fire({
                             title: 'Error',
                             icon: "warning",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 2000,
                             timerProgressBar: true,
                             didOpen: () => {

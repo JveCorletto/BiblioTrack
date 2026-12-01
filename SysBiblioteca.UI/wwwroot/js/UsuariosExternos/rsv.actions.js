@@ -10,7 +10,8 @@ function buscarLibro() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
         type: 'POST',
         url: api + 'Libros/SearchLibros',
         contentType: "Application/json",
@@ -44,9 +45,9 @@ function buscarLibro() {
             }
             else {
                 Swal.fire({
-                    title: 'Información',
+                    title: 'InformaciÃ³n',
                     icon: "info",
-                    html: "No apareci&oacute; ningún libro en la busqueda",
+                    text: data.mensaje || "No se encontraron libros en la bÃºsqueda.",
                     timer: 3000,
                     timerProgressBar: true,
                     didOpen: () => {
@@ -56,6 +57,9 @@ function buscarLibro() {
                     $("#renderLibrosActivos").html(null);
                 });
             }
+        },
+        error: function (data) {
+            $('#renderLibrosActivos').empty(); BiblioTrackHttp.showError(data);
         }
     });
 }
@@ -82,7 +86,8 @@ function selectBook(IdLibro) {
             };
             var api = localStorage.getItem('apiURL');
 
-            $.ajax({
+            BiblioTrackHttp.request({
+                requireData: true,
                 type: 'POST',
                 url: api + 'Libros/GetLibro',
                 contentType: "Application/json",
@@ -105,7 +110,7 @@ function selectBook(IdLibro) {
                         Swal.fire({
                             title: 'Error',
                             icon: "warning",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 4000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -133,7 +138,7 @@ $('#btnSave').click(function () {
         };
         var api = localStorage.getItem('apiURL');
 
-        $.ajax({
+        BiblioTrackHttp.request({
             type: 'POST',
             url: api + 'Prestamos/ProcesarPrestamo?esReserva=true',
             contentType: "application/json",
@@ -143,7 +148,7 @@ $('#btnSave').click(function () {
                     Swal.fire({
                         title: 'Exito',
                         icon: "success",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 5000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -157,7 +162,7 @@ $('#btnSave').click(function () {
                     Swal.fire({
                         title: 'Error',
                         icon: "warning",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 5000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -167,16 +172,7 @@ $('#btnSave').click(function () {
                 }
             },
             error: function (data) {
-                Swal.fire({
-                    title: 'Error',
-                    icon: "warning",
-                    html: data.mensaje,
-                    timer: 5000,
-                    timerProgressBar: true,
-                    didOpen: () => {
-                        Swal.showLoading();
-                    },
-                });
+                BiblioTrackHttp.showError(data);
             }
         });
     }

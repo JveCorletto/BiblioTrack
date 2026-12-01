@@ -6,7 +6,9 @@ function loadMultasPendientes() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Multas/GetMultasPendientes',
         contentType: "Application/json",
@@ -38,7 +40,7 @@ function loadMultasPendientes() {
                 $("#tPendientes").html(null);
                 var html = "";
                 html += "<tr>";
-                html += "   <td colspan='6'><center class='text-danger font-weight-bolder'>" + data.mensaje + "</center></td>";
+                html += "   <td colspan='6'><center class='text-danger font-weight-bolder'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</center></td>";
                 html += "</tr>";
                 $("#tPendientes").append(html);
             }
@@ -54,7 +56,9 @@ function loadMultasPagadas() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Multas/GetMultasPagadas',
         contentType: "Application/json",
@@ -87,7 +91,7 @@ function loadMultasPagadas() {
                 $("#tFinalizados").html(null);
                 var html = "";
                 html += "<tr>";
-                html += "   <td colspan='7'><center class='text-danger font-weight-bolder'>" + data.mensaje + "</center></td>";
+                html += "   <td colspan='7'><center class='text-danger font-weight-bolder'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</center></td>";
                 html += "</tr>";
                 $("#tFinalizados").append(html);
             }

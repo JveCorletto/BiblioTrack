@@ -3,6 +3,10 @@
 });
 
 function validateVista() {
+    if (!localStorage.getItem("UserToken")) {
+        window.location = "/";
+        return;
+    }
     var api = localStorage.getItem('apiURL');
     var pkg = {
         Token: localStorage.getItem("UserToken"),
@@ -10,9 +14,9 @@ function validateVista() {
         AppToken: localStorage.getItem("AppToken")
     };
 
-    $.ajax({
+    BiblioTrackHttp.request({
         type: 'POST',
-        url: api + 'Auth/ValidateView',
+        url: api + 'Authentication/ValidateView',
         contentType: "Application/json",
         data: JSON.stringify(pkg),
         success: function (data) {

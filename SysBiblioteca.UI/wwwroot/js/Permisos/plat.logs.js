@@ -7,7 +7,9 @@ function loadActivas() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Aplicaciones/GetActivas',
         contentType: "Application/json",
@@ -47,7 +49,7 @@ function loadActivas() {
                 $("#tActivas").html(null);
                 var html = "";
                 html += "<tr>";
-                html += "   <td colspan='8'><center class='text-danger font-weight-bolder'>" + data.mensaje + "</center></td>";
+                html += "   <td colspan='8'><center class='text-danger font-weight-bolder'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</center></td>";
                 html += "</tr>";
                 $("#tActivas").append(html);
             }
@@ -64,7 +66,9 @@ function loadInactivas() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Aplicaciones/GetInactivas',
         contentType: "Application/json",
@@ -104,7 +108,7 @@ function loadInactivas() {
                 $("#tInactivas").html(null);
                 var html = "";
                 html += "<tr>";
-                html += "   <td colspan='8'><center class='text-danger font-weight-bolder'>" + data.mensaje + "</center></td>";
+                html += "   <td colspan='8'><center class='text-danger font-weight-bolder'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</center></td>";
                 html += "</tr>";
                 $("#tInactivas").append(html);
             }
@@ -123,7 +127,8 @@ function getApp(IdAplicacion) {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
         type: 'POST',
         url: api + 'Aplicaciones/GetAplicacion',
         contentType: "Application/json",
@@ -141,7 +146,7 @@ function getApp(IdAplicacion) {
                 Swal.fire({
                     title: 'Error',
                     icon: "error",
-                    html: data.mensaje,
+                    text: data.mensaje,
                     timer: 2000,
                     timerProgressBar: true,
                     didOpen: () => {
@@ -153,18 +158,7 @@ function getApp(IdAplicacion) {
             }
         },
         error: function (data) {
-            Swal.fire({
-                title: 'Error',
-                icon: "error",
-                html: data.mensaje,
-                timer: 2000,
-                timerProgressBar: true,
-                didOpen: () => {
-                    Swal.showLoading();
-                },
-            }).then(function () {
-                $('#btnCancel').click();
-            });
+            BiblioTrackHttp.showError(data).then(function () { $('#btnCancel').click(); });
         }
     });
 }

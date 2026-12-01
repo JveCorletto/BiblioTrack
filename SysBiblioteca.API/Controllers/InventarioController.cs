@@ -110,7 +110,7 @@ namespace SysBiblioteca.API.Controllers
                             }
                             else
                             {
-                                _rp.Mensaje = "No se pudo encontrar la secci&oacute;n seleccionada";
+                                _rp.Mensaje = "No se pudo encontrar la sección seleccionada";
                                 return Ok(_rp);
                             }
                         }
@@ -169,7 +169,7 @@ namespace SysBiblioteca.API.Controllers
                             }
                             else
                             {
-                                _rp.Mensaje = "Secci&oacute;n ya existe";
+                                _rp.Mensaje = "Sección ya existe";
 
                                 return Ok(_rp);
                             }
@@ -286,19 +286,19 @@ namespace SysBiblioteca.API.Controllers
                                     iSeccionesService.Delete(validation);
 
                                     _rp.Resultado = 1;
-                                    _rp.Mensaje = "Secci&oacute;n eliminada con &Eacute;xito";
+                                    _rp.Mensaje = "Sección eliminada con Éxito";
 
                                     return Ok(_rp);
                                 }
                                 catch (Exception ex)
                                 {
-                                    _rp.Mensaje = "La Secci&oacute;n no pudo ser eliminada, asegurese que no contenga ninguna estanter&iacute;a asignada";
+                                    _rp.Mensaje = "La Sección no pudo ser eliminada, asegurese que no contenga ninguna estantería asignada";
                                     return Ok(_rp);
                                 }
                             }
                             else
                             {
-                                _rp.Mensaje = "no se ha podido encontrar la secci&pacute;n especificada, intente nuevamente";
+                                _rp.Mensaje = "no se ha podido encontrar la sección especificada, intente nuevamente";
                                 return Ok(_rp);
                             }
                         }
@@ -310,13 +310,13 @@ namespace SysBiblioteca.API.Controllers
                     }
                     else
                     {
-                        _rp.Mensaje = "Usuario no autenticado, inicie sesi&pacute;n nuevamente.";
+                        _rp.Mensaje = "Usuario no autenticado, inicie sesión nuevamente.";
                         return Ok(_rp);
                     }
                 }
                 else
                 {
-                    _rp.Mensaje = "Usuario no autenticado, inicie sesi&pacute;n nuevamente.";
+                    _rp.Mensaje = "Usuario no autenticado, inicie sesión nuevamente.";
                     return Ok(_rp);
                 }
             }
@@ -408,7 +408,7 @@ namespace SysBiblioteca.API.Controllers
                             }
                             else
                             {
-                                _rp.Mensaje = "No se pudo encontrar la estanter&iacute;a seleccionada";
+                                _rp.Mensaje = "No se pudo encontrar la estantería seleccionada";
                                 return Ok(_rp);
                             }
                         }
@@ -458,7 +458,7 @@ namespace SysBiblioteca.API.Controllers
                             iEstanteriasService.Create(new Estanterias { Estanteria = _estanterias.Estanteria, IdSeccion = _estanterias.IdSeccion, UsuarioCreacion = user.Usuario, FechaCreacion = DateTime.Now });
 
                             _rp.Resultado = 1;
-                            _rp.Mensaje = "Estanter&iacute;a creada con Éxito";
+                            _rp.Mensaje = "Estantería creada con Éxito";
 
                             return Ok(_rp);
                         }
@@ -513,13 +513,13 @@ namespace SysBiblioteca.API.Controllers
                                 iEstanteriasService.Update(_estanterias);
 
                                 _rp.Resultado = 1;
-                                _rp.Mensaje = "Estanter&iacute;a modificada con Éxito";
+                                _rp.Mensaje = "Estantería modificada con Éxito";
 
                                 return Ok(_rp);
                             }
                             else
                             {
-                                _rp.Mensaje = "no se ha podido encontrar la Estanter&iacute;a especificada, intente nuevamente";
+                                _rp.Mensaje = "no se ha podido encontrar la Estantería especificada, intente nuevamente";
                                 return Ok(_rp);
                             }
                         }
@@ -574,19 +574,19 @@ namespace SysBiblioteca.API.Controllers
                                     iEstanteriasService.Delete(validation);
 
                                     _rp.Resultado = 1;
-                                    _rp.Mensaje = "Estanter&iacute;a eliminada con &Eacute;xito";
+                                    _rp.Mensaje = "Estantería eliminada con Éxito";
 
                                     return Ok(_rp);
                                 }
                                 catch (Exception ex)
                                 {
-                                    _rp.Mensaje = "La Estanter%iascute;a no pudo ser eliminada, asegurese que no contenga ning&uacute;n nivel asignado";
+                                    _rp.Mensaje = "La Estantería no pudo ser eliminada, asegurese que no contenga ningún nivel asignado";
                                     return Ok(_rp);
                                 }
                             }
                             else
                             {
-                                _rp.Mensaje = "no se ha podido encontrar la Estanter&iacute;a especificada, intente nuevamente";
+                                _rp.Mensaje = "no se ha podido encontrar la Estantería especificada, intente nuevamente";
                                 return Ok(_rp);
                             }
                         }
@@ -598,13 +598,13 @@ namespace SysBiblioteca.API.Controllers
                     }
                     else
                     {
-                        _rp.Mensaje = "Usuario no autenticado, inicie sesi&pacute;n nuevamente.";
+                        _rp.Mensaje = "Usuario no autenticado, inicie sesión nuevamente.";
                         return Ok(_rp);
                     }
                 }
                 else
                 {
-                    _rp.Mensaje = "Usuario no autenticado, inicie sesi&pacute;n nuevamente.";
+                    _rp.Mensaje = "Usuario no autenticado, inicie sesión nuevamente.";
                     return Ok(_rp);
                 }
             }
@@ -862,13 +862,13 @@ namespace SysBiblioteca.API.Controllers
                                     iNivelesService.Delete(validation);
 
                                     _rp.Resultado = 1;
-                                    _rp.Mensaje = "Nivel eliminado con &Eacute;xito";
+                                    _rp.Mensaje = "Nivel eliminado con Éxito";
 
                                     return Ok(_rp);
                                 }
                                 catch (Exception ex)
                                 {
-                                    _rp.Mensaje = "El nivel no pudo ser eliminado, asegurese que no contenga ning&uacute;n libro asignado";
+                                    _rp.Mensaje = "El nivel no pudo ser eliminado, asegurese que no contenga ningún libro asignado";
 
                                     return Ok(_rp);
                                 }
@@ -887,13 +887,13 @@ namespace SysBiblioteca.API.Controllers
                     }
                     else
                     {
-                        _rp.Mensaje = "Usuario no autenticado, inicie sesi&pacute;n nuevamente.";
+                        _rp.Mensaje = "Usuario no autenticado, inicie sesión nuevamente.";
                         return Ok(_rp);
                     }
                 }
                 else
                 {
-                    _rp.Mensaje = "Usuario no autenticado, inicie sesi&pacute;n nuevamente.";
+                    _rp.Mensaje = "Usuario no autenticado, inicie sesión nuevamente.";
                     return Ok(_rp);
                 }
             }

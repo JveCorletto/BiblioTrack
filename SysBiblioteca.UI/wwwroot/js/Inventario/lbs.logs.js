@@ -5,7 +5,9 @@ function loadAutores(IdAutor, action) {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Libros/GetAutores',
         contentType: "Application/json",
@@ -44,7 +46,7 @@ function loadAutores(IdAutor, action) {
                 $("#AutorSearch, #AutorSearch2, #Autor").html(null);
 
                 var html = "";
-                html += "<option value='0'>" + data.mensaje + "</option>";
+                html += "<option value='0'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</option>";
                 $("#AutorSearch, #AutorSearch2, #Autor").html(html);
             }
         }
@@ -58,7 +60,9 @@ function loadGeneros(IdGenero, action) {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Libros/GetGeneros',
         contentType: "Application/json",
@@ -96,7 +100,7 @@ function loadGeneros(IdGenero, action) {
                 $("#GeneroSearch, #GeneroSearch2, #GeneroLiterario").html(null);
 
                 var html = "";
-                html += "<option value='0'>" + data.mensaje + "</option>";
+                html += "<option value='0'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</option>";
                 $("#GeneroSearch, #GeneroSearch2, #GeneroLiterario").html(html);
             }
         }
@@ -110,7 +114,9 @@ function loadEditoriales(IdEditorial) {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Libros/GetEditoriales',
         contentType: "Application/json",
@@ -136,7 +142,7 @@ function loadEditoriales(IdEditorial) {
                 $("#Editorial").html(null);
 
                 var html = "";
-                html += "<option value='0'>" + data.mensaje + "</option>";
+                html += "<option value='0'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</option>";
                 $("#Editorial").html(html);
             }
         }

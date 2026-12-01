@@ -7,7 +7,8 @@ function loadPlataformas() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
         type: 'POST',
         url: api + 'Aplicaciones/GetActivas',
         contentType: "Application/json",
@@ -44,7 +45,8 @@ function renderRootMenu() {
     var html = "";
     $("#rootMenu").html(null);
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
         type: 'POST',
         url: api + 'Permisos/GetRoots',
         contentType: "Application/json",
@@ -73,7 +75,7 @@ function renderRootMenu() {
                 Swal.fire({
                     title: 'Mensaje',
                     icon: "info",
-                    html: data.mensaje,
+                    text: data.mensaje,
                     timer: 2000,
                     timerProgressBar: true,
                     didOpen: () => {
@@ -82,17 +84,8 @@ function renderRootMenu() {
                 });
             }
         },
-        error: function () {
-            Swal.fire({
-                title: 'Error',
-                icon: "warning",
-                html: "Algo salió mal y el menú asignado no pudo ser cargado, actualiza para volver a intentarlo.",
-                timer: 2000,
-                timerProgressBar: true,
-                didOpen: () => {
-                    Swal.showLoading();
-                },
-            });
+        error: function (data) {
+            BiblioTrackHttp.showError(data);
         }
     });
 }
@@ -119,7 +112,8 @@ function renderMenus(id) {
     var html = "";
     $("#rootMenu").html(null);
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
         type: 'POST',
         url: api + 'Permisos/GetMenus',
         contentType: "Application/json",
@@ -149,7 +143,7 @@ function renderMenus(id) {
                 Swal.fire({
                     title: 'Mensaje',
                     icon: "info",
-                    html: data.mensaje,
+                    text: data.mensaje,
                     timer: 2000,
                     timerProgressBar: true,
                     didOpen: () => {
@@ -158,17 +152,8 @@ function renderMenus(id) {
                 });
             }
         },
-        error: function () {
-            Swal.fire({
-                title: 'Error',
-                icon: "warning",
-                html: "Algo salió mal y el menú asignado no pudo ser cargado, actualiza para volver a intentarlo.",
-                timer: 2000,
-                timerProgressBar: true,
-                didOpen: () => {
-                    Swal.showLoading();
-                },
-            });
+        error: function (data) {
+            BiblioTrackHttp.showError(data);
         }
     });
 }
@@ -195,7 +180,8 @@ function renderNietos(id) {
     var html = "";
     $("#rootMenu").html(null);
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
         type: 'POST',
         url: api + 'Permisos/GetSons',
         contentType: "Application/json",
@@ -226,7 +212,7 @@ function renderNietos(id) {
                 Swal.fire({
                     title: 'Mensaje',
                     icon: "info",
-                    html: data.mensaje,
+                    text: data.mensaje,
                     timer: 2000,
                     timerProgressBar: true,
                     didOpen: () => {
@@ -235,17 +221,8 @@ function renderNietos(id) {
                 });
             }
         },
-        error: function () {
-            Swal.fire({
-                title: 'Error',
-                icon: "warning",
-                html: "Algo salió mal y el menú asignado no pudo ser cargado, actualiza para volver a intentarlo.",
-                timer: 2000,
-                timerProgressBar: true,
-                didOpen: () => {
-                    Swal.showLoading();
-                },
-            });
+        error: function (data) {
+            BiblioTrackHttp.showError(data);
         }
     });
 }
@@ -263,13 +240,14 @@ function getMenu(id) {
         };
         var api = localStorage.getItem('apiURL');
 
-        $.ajax({
+        BiblioTrackHttp.request({
+            requireData: true,
             type: 'POST',
             url: api + 'Permisos/GetSelectedMenu',
             contentType: "Application/json",
             data: JSON.stringify(Obj),
             success: function (data) {
-                if (data.resultado = 1) {
+                if (data.resultado === 1) {
                     resetFormulario();
                     $("#dataMenu").show(); $("#btnEditAssign").show(); $("#btnSaveAssign").hide(); $("#btnCancelAssign").show();
                     $("#Padres").hide(); $("#Hijos").hide(); $("#Nietos").hide();
@@ -286,7 +264,7 @@ function getMenu(id) {
                     Swal.fire({
                         title: 'Error',
                         icon: "warning",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 1000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -312,7 +290,9 @@ function ShowRoots() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Menus/GetRoots',
         contentType: "Application/json",
@@ -333,7 +313,7 @@ function ShowRoots() {
             }
             else {
                 var html = "";
-                html += "<option value='0'>" + data.mensaje + "</option>";
+                html += "<option value='0'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</option>";
                 $("#MenuRaiz").html(html);
                 $("#Menu").html(html);
                 $("#MenuHijo").html(html);
@@ -355,7 +335,9 @@ function GetMenus() {
         };
         var api = localStorage.getItem('apiURL');
 
-        $.ajax({
+        BiblioTrackHttp.request({
+            requireData: true,
+            failureReply: true,
             type: 'POST',
             url: api + 'Menus/GetMenus',
             contentType: "Application/json",
@@ -375,7 +357,7 @@ function GetMenus() {
                 }
                 else {
                     var html = "";
-                    html += "<option value='0'>" + data.mensaje + "</option>";
+                    html += "<option value='0'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</option>";
                     $("#Menu").html(html);
                     $("#MenuHijo").html(html);
                 }
@@ -405,7 +387,9 @@ function GetSons() {
         };
         var api = localStorage.getItem('apiURL');
 
-        $.ajax({
+        BiblioTrackHttp.request({
+            requireData: true,
+            failureReply: true,
             type: 'POST',
             url: api + 'Menus/GetSons',
             contentType: "Application/json",
@@ -424,7 +408,7 @@ function GetSons() {
                 }
                 else {
                     var html = "";
-                    html += "<option value='0'>" + data.mensaje + "</option>";
+                    html += "<option value='0'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</option>";
                     $("#MenuHijo").html(html);
                 }
             }

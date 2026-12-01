@@ -8,7 +8,7 @@ $('#btnSave').click(function () {
             };
             var api = localStorage.getItem('apiURL');
 
-            $.ajax({
+            BiblioTrackHttp.request({
                 type: 'POST',
                 url: api + 'Seguridad/CreateRol',
                 contentType: "Application/json",
@@ -18,7 +18,7 @@ $('#btnSave').click(function () {
                         Swal.fire({
                             title: 'Exito',
                             icon: "success",
-                            html: data.message,
+                            text: data.mensaje,
                             timer: 5000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -33,7 +33,7 @@ $('#btnSave').click(function () {
                         Swal.fire({
                             title: 'Error',
                             icon: "warning",
-                            html: data.message,
+                            text: data.mensaje,
                             timer: 5000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -43,16 +43,7 @@ $('#btnSave').click(function () {
                     }
                 },
                 error: function (data) {
-                    Swal.fire({
-                        title: 'Error',
-                        icon: "warning",
-                        html: "Ocurrió un error, intente nuevamente",
-                        timer: 5000,
-                        timerProgressBar: true,
-                        didOpen: () => {
-                            Swal.showLoading();
-                        },
-                    });
+                    BiblioTrackHttp.showError(data);
                 }
             });
         }
@@ -81,7 +72,7 @@ $('#btnEdit').click(function () {
             };
             var api = localStorage.getItem('apiURL');
 
-            $.ajax({
+            BiblioTrackHttp.request({
                 type: 'POST',
                 url: api + 'Seguridad/UpdateRol',
                 contentType: "Application/json",
@@ -91,7 +82,7 @@ $('#btnEdit').click(function () {
                         Swal.fire({
                             title: 'Exito',
                             icon: "success",
-                            html: data.message,
+                            text: data.mensaje,
                             timer: 5000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -106,7 +97,7 @@ $('#btnEdit').click(function () {
                         Swal.fire({
                             title: 'Error',
                             icon: "warning",
-                            html: data.message,
+                            text: data.mensaje,
                             timer: 5000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -116,16 +107,7 @@ $('#btnEdit').click(function () {
                     }
                 },
                 error: function (data) {
-                    Swal.fire({
-                        title: 'Error',
-                        icon: "warning",
-                        html: "Ocurrió un error, intente nuevamente",
-                        timer: 5000,
-                        timerProgressBar: true,
-                        didOpen: () => {
-                            Swal.showLoading();
-                        },
-                    });
+                    BiblioTrackHttp.showError(data);
                 }
             });
         }
@@ -152,7 +134,8 @@ function getRol(IdRol, action) {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
         type: 'POST',
         url: api + 'Seguridad/GetRolById',
         contentType: "Application/json",
@@ -179,7 +162,7 @@ function getRol(IdRol, action) {
                 Swal.fire({
                     title: 'Error',
                     icon: "warning",
-                    html: data.mensaje,
+                    text: data.mensaje,
                     timer: 1000,
                     timerProgressBar: true,
                     didOpen: () => {
@@ -216,8 +199,8 @@ function validarFecha(fecha) {
 
 function deactivateRol(IdRol) {
     Swal.fire({
-        title: 'Validación',
-        text: "¿En verdad desea desactivar este Rol?",
+        title: 'ValidaciÃ³n',
+        text: "Â¿En verdad desea desactivar este Rol?",
         icon: 'warning',
         showCancelButton: true,
 
@@ -236,7 +219,7 @@ function deactivateRol(IdRol) {
             };
             var api = localStorage.getItem('apiURL');
 
-            $.ajax({
+            BiblioTrackHttp.request({
                 type: 'POST',
                 url: api + 'Seguridad/DeactivateRol',
                 contentType: "Application/json",
@@ -246,7 +229,7 @@ function deactivateRol(IdRol) {
                         Swal.fire({
                             title: 'Exito',
                             icon: "success",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 2000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -261,7 +244,7 @@ function deactivateRol(IdRol) {
                         Swal.fire({
                             title: 'Error',
                             icon: "warning",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 2000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -277,8 +260,8 @@ function deactivateRol(IdRol) {
 
 function activateRol(IdRol) {
     Swal.fire({
-        title: 'Validación',
-        text: "¿En verdad desea activar este Rol?",
+        title: 'ValidaciÃ³n',
+        text: "Â¿En verdad desea activar este Rol?",
         icon: 'warning',
         showCancelButton: true,
 
@@ -297,7 +280,7 @@ function activateRol(IdRol) {
             };
             var api = localStorage.getItem('apiURL');
 
-            $.ajax({
+            BiblioTrackHttp.request({
                 type: 'POST',
                 url: api + 'Seguridad/ActivateRol',
                 contentType: "Application/json",
@@ -307,7 +290,7 @@ function activateRol(IdRol) {
                         Swal.fire({
                             title: 'Exito',
                             icon: "success",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 2000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -322,7 +305,7 @@ function activateRol(IdRol) {
                         Swal.fire({
                             title: 'Error',
                             icon: "warning",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 2000,
                             timerProgressBar: true,
                             didOpen: () => {

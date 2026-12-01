@@ -9,7 +9,7 @@
         };
         var api = localStorage.getItem('apiURL');
 
-        $.ajax({
+        BiblioTrackHttp.request({
             type: 'POST',
             url: api + 'Roles/Create',
             contentType: "Application/json",
@@ -19,7 +19,7 @@
                     Swal.fire({
                         title: 'Exito',
                         icon: "success",
-                        html: data.message,
+                        text: data.mensaje,
                         timer: 2000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -34,7 +34,7 @@
                     Swal.fire({
                         title: 'Error',
                         icon: "warning",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 2000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -71,7 +71,7 @@ $('#btnEdit').click(function () {
         };
         var api = localStorage.getItem('apiURL');
 
-        $.ajax({
+        BiblioTrackHttp.request({
             type: 'POST',
             url: api + 'Roles/Update',
             contentType: "Application/json",
@@ -81,7 +81,7 @@ $('#btnEdit').click(function () {
                     Swal.fire({
                         title: 'Exito',
                         icon: "success",
-                        html: data.message,
+                        text: data.mensaje,
                         timer: 1000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -96,7 +96,7 @@ $('#btnEdit').click(function () {
                     Swal.fire({
                         title: 'Error',
                         icon: "warning",
-                        html: data.message,
+                        text: data.mensaje,
                         timer: 1000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -131,7 +131,8 @@ function getRol(IdRol, action) {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
         type: 'POST',
         url: api + 'Roles/GetById',
         contentType: "Application/json",
@@ -161,7 +162,7 @@ function getRol(IdRol, action) {
                 Swal.fire({
                     title: 'Error',
                     icon: "warning",
-                    html: data.mensaje,
+                    text: data.mensaje,
                     timer: 1000,
                     timerProgressBar: true,
                     didOpen: () => {
@@ -203,7 +204,7 @@ function deactivateRol(IdRol) {
             };
             var api = localStorage.getItem('apiURL');
 
-            $.ajax({
+            BiblioTrackHttp.request({
                 type: 'POST',
                 url: api + 'Roles/Deactivate',
                 contentType: "Application/json",
@@ -213,7 +214,7 @@ function deactivateRol(IdRol) {
                         Swal.fire({
                             title: 'Exito',
                             icon: "success",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 1000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -228,7 +229,7 @@ function deactivateRol(IdRol) {
                         Swal.fire({
                             title: 'Error',
                             icon: "warning",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 1000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -265,7 +266,7 @@ function activateRol(IdRol) {
             };
             var api = localStorage.getItem('apiURL');
 
-            $.ajax({
+            BiblioTrackHttp.request({
                 type: 'POST',
                 url: api + 'Roles/Activate',
                 contentType: "Application/json",
@@ -275,7 +276,7 @@ function activateRol(IdRol) {
                         Swal.fire({
                             title: 'Exito',
                             icon: "success",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 1000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -290,7 +291,7 @@ function activateRol(IdRol) {
                         Swal.fire({
                             title: 'Error',
                             icon: "warning",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 1000,
                             timerProgressBar: true,
                             didOpen: () => {

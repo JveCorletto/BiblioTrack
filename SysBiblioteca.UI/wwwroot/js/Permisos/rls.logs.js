@@ -7,7 +7,9 @@ function loadActivos() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Roles/Get',
         contentType: "Application/json",
@@ -42,7 +44,7 @@ function loadActivos() {
                 $("#tActivos").html(null);
                 var html = "";
                 html += "<tr>";
-                html += "   <td colspan='3'><center class='text-danger font-weight-bolder'>" + data.mensaje + "</center></td>";
+                html += "   <td colspan='3'><center class='text-danger font-weight-bolder'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</center></td>";
                 html += "</tr>";
                 $("#tActivos").append(html);
             }
@@ -59,7 +61,9 @@ function loadInactivos() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Roles/GetInactivos',
         contentType: "Application/json",
@@ -91,7 +95,7 @@ function loadInactivos() {
                 $("#tInactivos").html(null);
                 var html = "";
                 html += "<tr>";
-                html += "   <td colspan='2'><center class='text-danger font-weight-bolder'>" + data.mensaje + "</center></td>";
+                html += "   <td colspan='2'><center class='text-danger font-weight-bolder'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</center></td>";
                 html += "</tr>";
                 $("#tInactivos").append(html);
             }

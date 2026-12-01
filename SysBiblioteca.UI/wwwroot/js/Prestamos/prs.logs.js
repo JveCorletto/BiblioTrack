@@ -6,7 +6,9 @@ function loadPrestamosPendientes() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Prestamos/GetPendingLoans',
         contentType: "Application/json",
@@ -37,7 +39,7 @@ function loadPrestamosPendientes() {
                 $("#tPrestamosPendientes").html(null);
                 var html = "";
                 html += "<tr>";
-                html += "   <td colspan='5'><center class='text-danger font-weight-bolder'>" + data.mensaje + "</center></td>";
+                html += "   <td colspan='5'><center class='text-danger font-weight-bolder'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</center></td>";
                 html += "</tr>";
                 $("#tPrestamosPendientes").append(html);
             }
@@ -53,7 +55,9 @@ function loadPrestamosActivos() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Prestamos/GetOngoingLoans',
         contentType: "Application/json",
@@ -86,7 +90,7 @@ function loadPrestamosActivos() {
                 $("#tActivos").html(null);
                 var html = "";
                 html += "<tr>";
-                html += "   <td colspan='5'><center class='text-danger font-weight-bolder'>" + data.mensaje + "</center></td>";
+                html += "   <td colspan='5'><center class='text-danger font-weight-bolder'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</center></td>";
                 html += "</tr>";
                 $("#tActivos").append(html);
             }
@@ -102,7 +106,9 @@ function loadAutores() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Libros/GetAutores',
         contentType: "Application/json",
@@ -122,14 +128,14 @@ function loadAutores() {
                 $("#AutorSearchAutor").html(null);
 
                 var html = "";
-                html += "<option value='0'>" + data.mensaje + "</option>";
+                html += "<option value='0'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</option>";
                 $("#AutorSearch").html(html);
             }
         }
     });
 }
 
-//Carga los GÈneros Liter·rios para la Busqueda de Libros
+//Carga los G√©neros Liter√°rios para la Busqueda de Libros
 function loadGeneros() {
     var Obj = {
         Token: localStorage.getItem("UserToken"),
@@ -137,7 +143,9 @@ function loadGeneros() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Libros/GetGeneros',
         contentType: "Application/json",
@@ -157,7 +165,7 @@ function loadGeneros() {
                 $("#GeneroSearch").html(null);
 
                 var html = "";
-                html += "<option value='0'>" + data.mensaje + "</option>";
+                html += "<option value='0'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</option>";
                 $("#GeneroSearch").html(html);
             }
         }
@@ -172,7 +180,9 @@ function loadUsuarios() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Prestamos/GetUserForLoans',
         contentType: "Application/json",
@@ -205,7 +215,7 @@ function loadUsuarios() {
                 $("#tUsuarios").html(null);
                 var html = "";
                 html += "<tr>";
-                html += "   <td colspan='6'><center class='text-danger font-weight-bolder'>" + data.mensaje + "</center></td>";
+                html += "   <td colspan='6'><center class='text-danger font-weight-bolder'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</center></td>";
                 html += "</tr>";
                 $("#tUsuarios").append(html);
             }

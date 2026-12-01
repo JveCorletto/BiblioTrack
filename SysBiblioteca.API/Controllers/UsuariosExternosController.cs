@@ -116,12 +116,12 @@ namespace SysBiblioteca.API.Controllers
                                 });
 
                                 _rp.Resultado = 1;
-                                _rp.Mensaje = "Informaci&oacute;n actualizada con &eacute;xito.";
+                                _rp.Mensaje = "Información actualizada con éxito.";
                                 return Ok(_rp);
                             }
                             else
                             {
-                                _rp.Mensaje = "No se pudo cargar la informaci&oacute;n del perfil, intente nuevamente.";
+                                _rp.Mensaje = "No se pudo cargar la información del perfil, intente nuevamente.";
                                 return Ok(_rp);
                             }
                         }

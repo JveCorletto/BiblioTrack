@@ -6,7 +6,9 @@ function loadAutores() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Libros/GetAutores',
         contentType: "Application/json",
@@ -26,14 +28,14 @@ function loadAutores() {
                 $("#AutorSearchAutor").html(null);
 
                 var html = "";
-                html += "<option value='0'>" + data.mensaje + "</option>";
+                html += "<option value='0'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</option>";
                 $("#AutorSearch").html(html);
             }
         }
     });
 }
 
-//Carga los GÈneros Liter·rios para la Busqueda de Libros
+//Carga los G√©neros Liter√°rios para la Busqueda de Libros
 function loadGeneros() {
     var Obj = {
         Token: localStorage.getItem("UserToken"),
@@ -41,7 +43,9 @@ function loadGeneros() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Libros/GetGeneros',
         contentType: "Application/json",
@@ -61,7 +65,7 @@ function loadGeneros() {
                 $("#GeneroSearch").html(null);
 
                 var html = "";
-                html += "<option value='0'>" + data.mensaje + "</option>";
+                html += "<option value='0'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</option>";
                 $("#GeneroSearch").html(html);
             }
         }

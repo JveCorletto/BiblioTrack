@@ -9,7 +9,7 @@ $('#btnSaveAutores').click(function () {
         };
         var api = localStorage.getItem('apiURL');
 
-        $.ajax({
+        BiblioTrackHttp.request({
             type: 'POST',
             url: api + 'Libros/CreateAutor',
             contentType: "Application/json",
@@ -19,7 +19,7 @@ $('#btnSaveAutores').click(function () {
                     Swal.fire({
                         title: 'Exito',
                         icon: "success",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 5000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -34,7 +34,7 @@ $('#btnSaveAutores').click(function () {
                     Swal.fire({
                         title: 'Error',
                         icon: "warning",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 5000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -44,16 +44,7 @@ $('#btnSaveAutores').click(function () {
                 }
             },
             error: function (data) {
-                Swal.fire({
-                    title: 'Error',
-                    icon: "warning",
-                    html: "Ocurrió un error, intente nuevamente",
-                    timer: 5000,
-                    timerProgressBar: true,
-                    didOpen: () => {
-                        Swal.showLoading();
-                    },
-                });
+                BiblioTrackHttp.showError(data);
             }
         });
     }
@@ -82,7 +73,7 @@ $('#btnEditAutores').click(function () {
         };
         var api = localStorage.getItem('apiURL');
 
-        $.ajax({
+        BiblioTrackHttp.request({
             type: 'POST',
             url: api + 'Libros/UpdateAutor',
             contentType: "Application/json",
@@ -92,7 +83,7 @@ $('#btnEditAutores').click(function () {
                     Swal.fire({
                         title: 'Exito',
                         icon: "success",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 5000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -107,7 +98,7 @@ $('#btnEditAutores').click(function () {
                     Swal.fire({
                         title: 'Error',
                         icon: "warning",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 5000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -117,16 +108,7 @@ $('#btnEditAutores').click(function () {
                 }
             },
             error: function (data) {
-                Swal.fire({
-                    title: 'Error',
-                    icon: "warning",
-                    html: "Ocurrió un error, intente nuevamente",
-                    timer: 5000,
-                    timerProgressBar: true,
-                    didOpen: () => {
-                        Swal.showLoading();
-                    },
-                });
+                BiblioTrackHttp.showError(data);
             }
         });
     }
@@ -153,7 +135,8 @@ function getAutor(IdAutor) {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
         type: 'POST',
         url: api + 'Libros/GetAutor',
         contentType: "Application/json",
@@ -174,7 +157,7 @@ function getAutor(IdAutor) {
                 Swal.fire({
                     title: 'Error',
                     icon: "warning",
-                    html: data.mensaje,
+                    text: data.mensaje,
                     timer: 1000,
                     timerProgressBar: true,
                     didOpen: () => {
@@ -210,7 +193,7 @@ function deleteAutor(IdAutor) {
             };
             var api = localStorage.getItem('apiURL');
 
-            $.ajax({
+            BiblioTrackHttp.request({
                 type: 'POST',
                 url: api + 'Libros/DeleteAutor',
                 contentType: "Application/json",
@@ -220,7 +203,7 @@ function deleteAutor(IdAutor) {
                         Swal.fire({
                             title: 'Exito',
                             icon: "success",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 2000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -234,7 +217,7 @@ function deleteAutor(IdAutor) {
                         Swal.fire({
                             title: 'Error',
                             icon: "warning",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 2000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -259,7 +242,7 @@ $('#btnSaveEditoriales').click(function () {
         };
         var api = localStorage.getItem('apiURL');
 
-        $.ajax({
+        BiblioTrackHttp.request({
             type: 'POST',
             url: api + 'Libros/CreateEditorial',
             contentType: "Application/json",
@@ -269,7 +252,7 @@ $('#btnSaveEditoriales').click(function () {
                     Swal.fire({
                         title: 'Exito',
                         icon: "success",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 5000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -284,7 +267,7 @@ $('#btnSaveEditoriales').click(function () {
                     Swal.fire({
                         title: 'Error',
                         icon: "warning",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 5000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -294,16 +277,7 @@ $('#btnSaveEditoriales').click(function () {
                 }
             },
             error: function (data) {
-                Swal.fire({
-                    title: 'Error',
-                    icon: "warning",
-                    html: "Ocurrió un error, intente nuevamente",
-                    timer: 5000,
-                    timerProgressBar: true,
-                    didOpen: () => {
-                        Swal.showLoading();
-                    },
-                });
+                BiblioTrackHttp.showError(data);
             }
         });
     }
@@ -332,7 +306,7 @@ $('#btnEditEditoriales').click(function () {
         };
         var api = localStorage.getItem('apiURL');
 
-        $.ajax({
+        BiblioTrackHttp.request({
             type: 'POST',
             url: api + 'Libros/UpdateEditorial',
             contentType: "Application/json",
@@ -342,7 +316,7 @@ $('#btnEditEditoriales').click(function () {
                     Swal.fire({
                         title: 'Exito',
                         icon: "success",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 5000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -357,7 +331,7 @@ $('#btnEditEditoriales').click(function () {
                     Swal.fire({
                         title: 'Error',
                         icon: "warning",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 5000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -367,16 +341,7 @@ $('#btnEditEditoriales').click(function () {
                 }
             },
             error: function (data) {
-                Swal.fire({
-                    title: 'Error',
-                    icon: "warning",
-                    html: "Ocurrió un error, intente nuevamente",
-                    timer: 5000,
-                    timerProgressBar: true,
-                    didOpen: () => {
-                        Swal.showLoading();
-                    },
-                });
+                BiblioTrackHttp.showError(data);
             }
         });
     }
@@ -403,7 +368,8 @@ function getEditorial(IdEditorial) {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
         type: 'POST',
         url: api + 'Libros/GetEditorial',
         contentType: "Application/json",
@@ -424,7 +390,7 @@ function getEditorial(IdEditorial) {
                 Swal.fire({
                     title: 'Error',
                     icon: "warning",
-                    html: data.mensaje,
+                    text: data.mensaje,
                     timer: 1000,
                     timerProgressBar: true,
                     didOpen: () => {
@@ -460,7 +426,7 @@ function deleteEditorial(IdEditorial) {
             };
             var api = localStorage.getItem('apiURL');
 
-            $.ajax({
+            BiblioTrackHttp.request({
                 type: 'POST',
                 url: api + 'Libros/DeleteEditorial',
                 contentType: "Application/json",
@@ -470,7 +436,7 @@ function deleteEditorial(IdEditorial) {
                         Swal.fire({
                             title: 'Exito',
                             icon: "success",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 2000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -484,7 +450,7 @@ function deleteEditorial(IdEditorial) {
                         Swal.fire({
                             title: 'Error',
                             icon: "warning",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 2000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -498,7 +464,7 @@ function deleteEditorial(IdEditorial) {
     })
 }
 
-//--------------- GÉNEROS LITERARIOS -----------------------
+//--------------- GÃ‰NEROS LITERARIOS -----------------------
 $('#btnSaveGenerosLiterarios').click(function () {
     if ($('#Genero').val().trim() != "") {
         var Obj = {
@@ -509,7 +475,7 @@ $('#btnSaveGenerosLiterarios').click(function () {
         };
         var api = localStorage.getItem('apiURL');
 
-        $.ajax({
+        BiblioTrackHttp.request({
             type: 'POST',
             url: api + 'Libros/CreateGenero',
             contentType: "Application/json",
@@ -519,7 +485,7 @@ $('#btnSaveGenerosLiterarios').click(function () {
                     Swal.fire({
                         title: 'Exito',
                         icon: "success",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 5000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -534,7 +500,7 @@ $('#btnSaveGenerosLiterarios').click(function () {
                     Swal.fire({
                         title: 'Error',
                         icon: "warning",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 5000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -544,16 +510,7 @@ $('#btnSaveGenerosLiterarios').click(function () {
                 }
             },
             error: function (data) {
-                Swal.fire({
-                    title: 'Error',
-                    icon: "warning",
-                    html: "Ocurrió un error, intente nuevamente",
-                    timer: 5000,
-                    timerProgressBar: true,
-                    didOpen: () => {
-                        Swal.showLoading();
-                    },
-                });
+                BiblioTrackHttp.showError(data);
             }
         });
     }
@@ -582,7 +539,7 @@ $('#btnEditGenerosLiterarios').click(function () {
         };
         var api = localStorage.getItem('apiURL');
 
-        $.ajax({
+        BiblioTrackHttp.request({
             type: 'POST',
             url: api + 'Libros/UpdateGenero',
             contentType: "Application/json",
@@ -592,7 +549,7 @@ $('#btnEditGenerosLiterarios').click(function () {
                     Swal.fire({
                         title: 'Exito',
                         icon: "success",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 5000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -607,7 +564,7 @@ $('#btnEditGenerosLiterarios').click(function () {
                     Swal.fire({
                         title: 'Error',
                         icon: "warning",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 5000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -617,16 +574,7 @@ $('#btnEditGenerosLiterarios').click(function () {
                 }
             },
             error: function (data) {
-                Swal.fire({
-                    title: 'Error',
-                    icon: "warning",
-                    html: "Ocurrió un error, intente nuevamente",
-                    timer: 5000,
-                    timerProgressBar: true,
-                    didOpen: () => {
-                        Swal.showLoading();
-                    },
-                });
+                BiblioTrackHttp.showError(data);
             }
         });
     }
@@ -653,7 +601,8 @@ function getGenero(IdGenero) {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
         type: 'POST',
         url: api + 'Libros/GetGenero',
         contentType: "Application/json",
@@ -674,7 +623,7 @@ function getGenero(IdGenero) {
                 Swal.fire({
                     title: 'Error',
                     icon: "warning",
-                    html: data.mensaje,
+                    text: data.mensaje,
                     timer: 1000,
                     timerProgressBar: true,
                     didOpen: () => {
@@ -710,7 +659,7 @@ function deleteGenero(IdGenero) {
             };
             var api = localStorage.getItem('apiURL');
 
-            $.ajax({
+            BiblioTrackHttp.request({
                 type: 'POST',
                 url: api + 'Libros/DeleteGenero',
                 contentType: "Application/json",
@@ -720,7 +669,7 @@ function deleteGenero(IdGenero) {
                         Swal.fire({
                             title: 'Exito',
                             icon: "success",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 2000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -734,7 +683,7 @@ function deleteGenero(IdGenero) {
                         Swal.fire({
                             title: 'Error',
                             icon: "warning",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 2000,
                             timerProgressBar: true,
                             didOpen: () => {

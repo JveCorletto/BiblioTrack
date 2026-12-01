@@ -7,7 +7,8 @@ function getLoan(IdPrestamo) {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
         type: 'POST',
         url: api + 'Devoluciones/GetLoan',
         contentType: "Application/json",
@@ -37,9 +38,9 @@ function getLoan(IdPrestamo) {
             }
             else {
                 Swal.fire({
-                    title: 'Informaci髇',
+                    title: 'Informaci贸n',
                     icon: "warning",
-                    html: data.mensaje,
+                    text: data.mensaje,
                     timer: 3000,
                     timerProgressBar: true,
                     didOpen: () => {
@@ -80,7 +81,8 @@ $("#btnRecibir").click(function () {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        // Resultado 1 confirma la devolucion sin datos; resultado 2 incluye la multa.
         type: 'POST',
         url: api + 'Devoluciones/FinishLoan',
         contentType: "Application/json",
@@ -90,7 +92,7 @@ $("#btnRecibir").click(function () {
                 Swal.fire({
                     title: 'Exito',
                     icon: "success",
-                    html: data.mensaje,
+                    text: data.mensaje,
                     timer: 3000,
                     timerProgressBar: true,
                     didOpen: () => {
@@ -103,30 +105,34 @@ $("#btnRecibir").click(function () {
                 });
             }
             else if (data.resultado == 2) {
-                $('#retrasoAlert').html(data.mensaje);
+                if (!data.datos || typeof data.datos !== 'object' || Array.isArray(data.datos)) {
+                    Swal.fire({ icon: 'error', text: 'El servidor no devolvi贸 los datos de la multa.' });
+                    return;
+                }
+                $('#retrasoAlert').text(data.mensaje);
 
                 $('#UsuarioMulta').val(data.datos.usuario);
                 $('#FechaPrestamoMulta').val(String(data.datos.fechaPrestamo).split('T')[0] + ' ' + String(data.datos.fechaPrestamo).split('T')[1]);
                 $('#DiasPrestamoMulta').val(data.datos.diasPrestamo);
                 $('#DiasRetrazo').val(data.datos.diasExcedidos);
 
-                const penalizacionStr = String(data.datos.penalizacion);
-                if (penalizacionStr.includes('.')) {
-                    const parts = penalizacionStr.split('.');
-                    $('#dollars').val(parts[0]);
-                    $('#cents').html('.' + parts[1]);
-                } else {
-                    $('#dollars').val(penalizacionStr);
-                    $('#cents').html('.00');
+                const valorMonetario = data.datos.penalizacion;
+                const monto = Number(valorMonetario);
+                if (valorMonetario == null || String(valorMonetario).trim() === '' || !Number.isFinite(monto) || monto < 0) {
+                    Swal.fire({ icon: 'error', text: 'El monto de la multa no es v谩lido.' });
+                    return;
                 }
+                const [dolares, centavos] = monto.toFixed(2).split('.');
+                $('#dollars').val(dolares);
+                $('#cents').text('.' + centavos);
 
                 $('#staticMulta').modal('show');
             }
             else {
                 Swal.fire({
-                    title: 'Informaci髇',
+                    title: 'Informaci贸n',
                     icon: "warning",
-                    html: data.mensaje,
+                    text: data.mensaje,
                     timer: 3000,
                     timerProgressBar: true,
                     didOpen: () => {
@@ -149,18 +155,17 @@ $("#btnCobrar").click(function () {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
         type: 'POST',
         url: api + 'Devoluciones/PayFine',
         contentType: "Application/json",
         data: JSON.stringify(pkg),
         success: function (data) {
-            debugger;
             if (data.resultado == 1) {
                 Swal.fire({
                     title: 'Exito',
                     icon: "success",
-                    html: data.mensaje,
+                    text: data.mensaje,
                     timer: 3000,
                     timerProgressBar: true,
                     didOpen: () => {
@@ -175,9 +180,9 @@ $("#btnCobrar").click(function () {
             }
             else {
                 Swal.fire({
-                    title: 'Informaci髇',
+                    title: 'Informaci贸n',
                     icon: "warning",
-                    html: data.mensaje,
+                    text: data.mensaje,
                     timer: 3000,
                     timerProgressBar: true,
                     didOpen: () => {
@@ -200,7 +205,7 @@ $("#btnGenerar").click(function () {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
         type: 'POST',
         url: api + 'Multas/GenerateInvoce',
         contentType: "Application/json",
@@ -210,7 +215,7 @@ $("#btnGenerar").click(function () {
                 Swal.fire({
                     title: 'Exito',
                     icon: "success",
-                    html: data.mensaje,
+                    text: data.mensaje,
                     timer: 3000,
                     timerProgressBar: true,
                     didOpen: () => {
@@ -223,9 +228,9 @@ $("#btnGenerar").click(function () {
             }
             else {
                 Swal.fire({
-                    title: 'Informaci髇',
+                    title: 'Informaci贸n',
                     icon: "warning",
-                    html: data.mensaje,
+                    text: data.mensaje,
                     timer: 3000,
                     timerProgressBar: true,
                     didOpen: () => {

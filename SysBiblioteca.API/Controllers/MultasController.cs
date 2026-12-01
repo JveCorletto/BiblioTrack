@@ -194,11 +194,24 @@ namespace SysBiblioteca.API.Controllers
                         Link_Rol_Menu permisos = iLinkRolMenuService.validateVista(user.IdRol, _multas.ActualRute);
                         if (permisos != null && permisos.Create || _multas.ActualRute == "/PrestamosDevoluciones/EventHandler")
                         {
+                            Prestamos prestamo = iPrestamosService.getById(_multas.IdPrestamo);
+                            if (!LoanFineCalculator.TryCalculate(prestamo, DateTime.Today, out int diasRetraso, out decimal monto) || diasRetraso == 0)
+                            {
+                                _rp.Mensaje = "El préstamo no tiene una multa por retraso vigente.";
+                                return Ok(_rp);
+                            }
+
+                            if (_multas.DiasRetraso != diasRetraso || _multas.Monto != monto)
+                            {
+                                _rp.Mensaje = "El importe o los días de retraso cambiaron. Consulte nuevamente el préstamo antes de generar el cobro.";
+                                return Ok(_rp);
+                            }
+
                             Multas newMulta = new Multas
                             {
-                                IdPrestamo = _multas.IdPrestamo,
-                                DiasRetraso = _multas.DiasRetraso,
-                                Monto = _multas.Monto,
+                                IdPrestamo = prestamo.IdPrestamo,
+                                DiasRetraso = diasRetraso,
+                                Monto = monto,
                                 IdEstadoMulta = 1
                             };
 
@@ -334,7 +347,7 @@ namespace SysBiblioteca.API.Controllers
                                 iPrestamosService.MarkAsFinished(multa.IdPrestamo, user.IdUsuario);
 
                                 _rp.Resultado = 1;
-                                _rp.Mensaje = "Pago aprobado y se marc&oacute; el prestamo como finalizado";
+                                _rp.Mensaje = "Pago aprobado y se marcó el prestamo como finalizado";
                                 return Ok(_rp);
                             }
                             else
@@ -397,7 +410,7 @@ namespace SysBiblioteca.API.Controllers
                                 iPrestamosService.MarkAsFinished(multa.IdPrestamo, user.IdUsuario);
 
                                 _rp.Resultado = 1;
-                                _rp.Mensaje = "Se realiz&oacute; el cobro y se marc&oacute; el prestamo como finalizado";
+                                _rp.Mensaje = "Se realizó el cobro y se marcó el prestamo como finalizado";
                                 return Ok(_rp);
                             }
                             else
@@ -662,7 +675,7 @@ namespace SysBiblioteca.API.Controllers
                                 iMultasService.cargarComprobante(multa);
 
                                 _rp.Resultado = 1;
-                                _rp.Mensaje = "Comprobante cargado con &eacute;xito, un administrador aprobará su pago en breve";
+                                _rp.Mensaje = "Comprobante cargado con éxito, un administrador aprobará su pago en breve";
                                 return Ok(_rp);
                             }
                             else

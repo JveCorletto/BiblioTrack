@@ -8,7 +8,8 @@
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
         type: 'POST',
         url: api + 'Ejemplares/GetEjemplares',
         contentType: "application/json",
@@ -32,8 +33,8 @@
             } else {
                 Swal.fire({
                     title: 'Información',
-                    icon: "Info",
-                    html: data.mensaje,
+                    icon: "info",
+                    text: data.mensaje,
                     timer: 3000,
                     timerProgressBar: true,
                     didOpen: () => {
@@ -44,6 +45,9 @@
                     $("#qrCodeContainer").html(null);
                 });
             }
+        },
+        error: function (data) {
+            $('#ejemplaresList, #qrCodeContainer').empty(); BiblioTrackHttp.showError(data);
         }
     });
 }
@@ -56,7 +60,8 @@ function generateQR(IdEjemplar) {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
         type: 'POST',
         url: `${api}Ejemplares/GetQREjemplar`,
         contentType: "application/json",
@@ -79,8 +84,9 @@ function generateQR(IdEjemplar) {
                 mostrarError(data.mensaje);
             }
         },
-        error: function () {
-            mostrarError("Ocurrió un error al comunicarse con el servidor.");
+        error: function (data) {
+            $('#qrCodeContainer').empty();
+            BiblioTrackHttp.showError(data);
         }
     });
 }
@@ -89,7 +95,7 @@ function mostrarError(mensaje) {
     Swal.fire({
         title: 'Error',
         icon: "warning",
-        html: mensaje,
+        text: mensaje,
         timer: 1000,
         timerProgressBar: true,
         didOpen: () => {
@@ -120,7 +126,7 @@ function addEjemplar() {
             };
             var api = localStorage.getItem('apiURL');
 
-            $.ajax({
+            BiblioTrackHttp.request({
                 type: 'POST',
                 url: api + 'Ejemplares/CreateEjemplar',
                 contentType: "Application/json",
@@ -130,7 +136,7 @@ function addEjemplar() {
                         Swal.fire({
                             title: 'Exito',
                             icon: "success",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 2000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -145,7 +151,7 @@ function addEjemplar() {
                         Swal.fire({
                             title: 'Error',
                             icon: "warning",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 2000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -181,7 +187,7 @@ function borrarEjemplar(IdEjemplar) {
             };
             var api = localStorage.getItem('apiURL');
 
-            $.ajax({
+            BiblioTrackHttp.request({
                 type: 'POST',
                 url: api + 'Ejemplares/DeactivateEjemplar',
                 contentType: "Application/json",
@@ -191,7 +197,7 @@ function borrarEjemplar(IdEjemplar) {
                         Swal.fire({
                             title: 'Exito',
                             icon: "success",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 2000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -206,7 +212,7 @@ function borrarEjemplar(IdEjemplar) {
                         Swal.fire({
                             title: 'Error',
                             icon: "warning",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 2000,
                             timerProgressBar: true,
                             didOpen: () => {

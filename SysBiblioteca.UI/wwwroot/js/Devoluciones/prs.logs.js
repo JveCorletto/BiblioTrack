@@ -6,7 +6,9 @@ function loadPrestamosActivos() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Prestamos/GetOngoingLoans',
         contentType: "Application/json",
@@ -39,7 +41,7 @@ function loadPrestamosActivos() {
                 $("#tActivos").html(null);
                 var html = "";
                 html += "<tr>";
-                html += "   <td colspan='5'><center class='text-danger font-weight-bolder'>" + data.mensaje + "</center></td>";
+                html += "   <td colspan='5'><center class='text-danger font-weight-bolder'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</center></td>";
                 html += "</tr>";
                 $("#tActivos").append(html);
             }
@@ -55,7 +57,9 @@ function loadPrestamosFinalizados() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Devoluciones/GetFinishedLoans',
         contentType: "Application/json",
@@ -88,7 +92,7 @@ function loadPrestamosFinalizados() {
                 $("#tHistorial").html(null);
                 var html = "";
                 html += "<tr>";
-                html += "   <td colspan='7'><center class='text-danger font-weight-bolder'>" + data.mensaje + "</center></td>";
+                html += "   <td colspan='7'><center class='text-danger font-weight-bolder'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</center></td>";
                 html += "</tr>";
                 $("#tHistorial").append(html);
             }

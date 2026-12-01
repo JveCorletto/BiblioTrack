@@ -27,7 +27,7 @@ $('#btnSave').click(function () {
             };
             var api = localStorage.getItem('apiURL');
 
-            $.ajax({
+            BiblioTrackHttp.request({
                 type: 'POST',
                 url: api + 'Seguridad/CreateEmpleado',
                 contentType: "Application/json",
@@ -37,7 +37,7 @@ $('#btnSave').click(function () {
                         Swal.fire({
                             title: 'Exito',
                             icon: "success",
-                            html: data.message,
+                            text: data.mensaje,
                             timer: 5000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -52,7 +52,7 @@ $('#btnSave').click(function () {
                         Swal.fire({
                             title: 'Error',
                             icon: "warning",
-                            html: data.message,
+                            text: data.mensaje,
                             timer: 5000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -62,16 +62,7 @@ $('#btnSave').click(function () {
                     }
                 },
                 error: function (data) {
-                    Swal.fire({
-                        title: 'Error',
-                        icon: "warning",
-                        html: "Ocurrió un error, intente nuevamente",
-                        timer: 5000,
-                        timerProgressBar: true,
-                        didOpen: () => {
-                            Swal.showLoading();
-                        },
-                    });
+                    BiblioTrackHttp.showError(data);
                 }
             });
         }
@@ -79,7 +70,7 @@ $('#btnSave').click(function () {
             Swal.fire({
                 title: 'Validacion',
                 icon: "warning",
-                html: 'La Fecha de Nacimiento debe de tener el formato de dd/mm/aaaa y la edad debe ser mayor a 18 años.',
+                html: 'La Fecha de Nacimiento debe de tener el formato de dd/mm/aaaa y la edad debe ser mayor a 18 aÃ±os.',
                 timer: 5000,
                 timerProgressBar: true,
                 didOpen: () => {
@@ -131,7 +122,7 @@ $('#btnEdit').click(function () {
             };
             var api = localStorage.getItem('apiURL');
 
-            $.ajax({
+            BiblioTrackHttp.request({
                 type: 'POST',
                 url: api + 'Seguridad/UpdateEmpleado',
                 contentType: "Application/json",
@@ -141,7 +132,7 @@ $('#btnEdit').click(function () {
                         Swal.fire({
                             title: 'Exito',
                             icon: "success",
-                            html: data.message,
+                            text: data.mensaje,
                             timer: 5000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -156,7 +147,7 @@ $('#btnEdit').click(function () {
                         Swal.fire({
                             title: 'Error',
                             icon: "warning",
-                            html: data.message,
+                            text: data.mensaje,
                             timer: 5000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -166,16 +157,7 @@ $('#btnEdit').click(function () {
                     }
                 },
                 error: function (data) {
-                    Swal.fire({
-                        title: 'Error',
-                        icon: "warning",
-                        html: "Ocurrió un error, intente nuevamente",
-                        timer: 5000,
-                        timerProgressBar: true,
-                        didOpen: () => {
-                            Swal.showLoading();
-                        },
-                    });
+                    BiblioTrackHttp.showError(data);
                 }
             });
         }
@@ -183,7 +165,7 @@ $('#btnEdit').click(function () {
             Swal.fire({
                 title: 'Validacion',
                 icon: "warning",
-                html: 'La Fecha de Nacimiento debe de tener el formato de dd/mm/aaaa y la edad debe ser mayor a 18 años.',
+                html: 'La Fecha de Nacimiento debe de tener el formato de dd/mm/aaaa y la edad debe ser mayor a 18 aÃ±os.',
                 timer: 5000,
                 timerProgressBar: true,
                 didOpen: () => {
@@ -215,7 +197,8 @@ function getEmpleado(IdUsuario, action) {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
         type: 'POST',
         url: api + 'Seguridad/GetEmpleadoById',
         contentType: "Application/json",
@@ -261,7 +244,7 @@ function getEmpleado(IdUsuario, action) {
                 Swal.fire({
                     title: 'Error',
                     icon: "warning",
-                    html: data.mensaje,
+                    text: data.mensaje,
                     timer: 1000,
                     timerProgressBar: true,
                     didOpen: () => {
@@ -299,7 +282,7 @@ function validarFecha(fecha) {
 function deactivateEmpleado(IdUsuario) {
     Swal.fire({
         title: 'Validacion',
-        text: "¿En verdad desea desactivar este Usuario?",
+        text: "Â¿En verdad desea desactivar este Usuario?",
         icon: 'warning',
         showCancelButton: true,
 
@@ -318,7 +301,7 @@ function deactivateEmpleado(IdUsuario) {
             };
             var api = localStorage.getItem('apiURL');
 
-            $.ajax({
+            BiblioTrackHttp.request({
                 type: 'POST',
                 url: api + 'Seguridad/DeactivateUser',
                 contentType: "Application/json",
@@ -328,7 +311,7 @@ function deactivateEmpleado(IdUsuario) {
                         Swal.fire({
                             title: 'Exito',
                             icon: "success",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 2000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -343,7 +326,7 @@ function deactivateEmpleado(IdUsuario) {
                         Swal.fire({
                             title: 'Error',
                             icon: "warning",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 2000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -360,7 +343,7 @@ function deactivateEmpleado(IdUsuario) {
 function activateEmpleado(IdUsuario) {
     Swal.fire({
         title: 'Validacion',
-        text: "¿En verdad desea activar este Usuario?",
+        text: "Â¿En verdad desea activar este Usuario?",
         icon: 'warning',
         showCancelButton: true,
 
@@ -379,7 +362,7 @@ function activateEmpleado(IdUsuario) {
             };
             var api = localStorage.getItem('apiURL');
 
-            $.ajax({
+            BiblioTrackHttp.request({
                 type: 'POST',
                 url: api + 'Seguridad/ActivateUser',
                 contentType: "Application/json",
@@ -389,7 +372,7 @@ function activateEmpleado(IdUsuario) {
                         Swal.fire({
                             title: 'Exito',
                             icon: "success",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 2000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -404,7 +387,7 @@ function activateEmpleado(IdUsuario) {
                         Swal.fire({
                             title: 'Error',
                             icon: "warning",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 2000,
                             timerProgressBar: true,
                             didOpen: () => {

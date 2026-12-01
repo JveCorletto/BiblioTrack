@@ -6,7 +6,9 @@ function loadActivos() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Seguridad/GetEmpleados',
         contentType: "Application/json",
@@ -30,7 +32,7 @@ function loadActivos() {
                     html += "   <td>" + this.datosPersonales.telefono + "</td>";
                     html += "   <td width='175'>";
                     html += "       <center>";
-                    html += "           <button type='button' title='Edición de Empleado' class='btn btn-primary' onclick='getEmpleado(" + this.idUsuario + ", true)' data-toggle='modal' data-target='#staticEmpleado'><i class='fas fa-edit'></i></button>";
+                    html += "           <button type='button' title='EdiciÃ³n de Empleado' class='btn btn-primary' onclick='getEmpleado(" + this.idUsuario + ", true)' data-toggle='modal' data-target='#staticEmpleado'><i class='fas fa-edit'></i></button>";
                     html += "           <button type='button' title='Desactivar' class='btn btn-danger' onclick='deactivateEmpleado(" + this.idUsuario + ")'><i class='fas fa-times'></i></button>";
                     html += "       </center>";
                     html += "   </td>";
@@ -46,7 +48,7 @@ function loadActivos() {
                 $("#tActivos").html(null);
                 var html = "";
                 html += "<tr>";
-                html += "   <td colspan='9'><center class='text-danger font-weight-bolder'>" + data.mensaje + "</center></td>";
+                html += "   <td colspan='9'><center class='text-danger font-weight-bolder'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</center></td>";
                 html += "</tr>";
                 $("#tActivos").append(html);
             }
@@ -62,7 +64,9 @@ function loadInactivos() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Seguridad/GetEmpleadosInactivos',
         contentType: "Application/json",
@@ -101,7 +105,7 @@ function loadInactivos() {
                 $("#tInactivos").html(null);
                 var html = "";
                 html += "<tr>";
-                html += "   <td colspan='9'><center class='text-danger font-weight-bolder'>" + data.mensaje + "</center></td>";
+                html += "   <td colspan='9'><center class='text-danger font-weight-bolder'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</center></td>";
                 html += "</tr>";
                 $("#tInactivos").append(html);
             }
@@ -117,7 +121,9 @@ function loadGeneros(IdGenero, action) {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Catalogos/GetGeneros',
         contentType: "Application/json",
@@ -129,7 +135,7 @@ function loadGeneros(IdGenero, action) {
                 if (action) {
                     $("#Genero").html(null);
                     var html = "";
-                    html += "<option value>Elija un Género</option>";
+                    html += "<option value>Elija un GÃ©nero</option>";
                     $.each(data.datos, function () {
                         html += "<option value='" + this.idGenero + "'>" + this.genero + "</option>";
                     });
@@ -144,7 +150,7 @@ function loadGeneros(IdGenero, action) {
                 }
                 else {
                     var html = "";
-                    html += "<option value>Elija un Género</option>";
+                    html += "<option value>Elija un GÃ©nero</option>";
                     $.each(data.datos, function () {
                         html += "<option value='" + this.idGenero + "'>" + this.genero + "</option>";
                     });
@@ -153,7 +159,7 @@ function loadGeneros(IdGenero, action) {
             }
             else {
                 var html = "";
-                html += "<option value='0'>" + data.mensaje + "</option>";
+                html += "<option value='0'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</option>";
                 $("#Genero").html(html);
             }
         }
@@ -168,7 +174,9 @@ function loadRoles(IdRol, action) {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Catalogos/GetRoles',
         contentType: "Application/json",
@@ -204,7 +212,7 @@ function loadRoles(IdRol, action) {
             }
             else {
                 var html = "";
-                html += "<option value='0'>" + data.mensaje + "</option>";
+                html += "<option value='0'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</option>";
                 $("#Rol").html(html);
             }
         }
@@ -219,7 +227,9 @@ function loadCargos(IdCargo, action) {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Catalogos/GetCargos',
         contentType: "Application/json",
@@ -255,7 +265,7 @@ function loadCargos(IdCargo, action) {
             }
             else {
                 var html = "";
-                html += "<option value='0'>" + data.mensaje + "</option>";
+                html += "<option value='0'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</option>";
                 $("#Rol").html(html);
             }
         }

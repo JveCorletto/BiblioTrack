@@ -6,7 +6,9 @@ function loadMultasPendientes() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Multas/GetMyFines',
         contentType: "Application/json",
@@ -37,7 +39,7 @@ function loadMultasPendientes() {
                 $("#tPendientes").html(null);
                 var html = "";
                 html += "<tr>";
-                html += "   <td colspan='5'><center class='text-danger font-weight-bolder'>" + data.mensaje + "</center></td>";
+                html += "   <td colspan='5'><center class='text-danger font-weight-bolder'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</center></td>";
                 html += "</tr>";
                 $("#tPendientes").append(html);
             }
@@ -53,7 +55,9 @@ function loadMultasPagadas() {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
+        failureReply: true,
         type: 'POST',
         url: api + 'Multas/GetMyPaidFines',
         contentType: "Application/json",
@@ -71,8 +75,8 @@ function loadMultasPagadas() {
                     html += "   <td>" + this.libro + "</td>";
                     html += "   <td><center>" + this.diasRetraso + "</center></td>";
                     html += "   <td><center>$" + this.monto + "</center></td>";
-                    html += "   <td><center>$" + this.usuarioValidacion + "</center></td>";
-                    html += "   <td><center>$" + this.fechaValidacion + "</center></td>";
+                    html += "   <td><center>" + this.usuarioValidacion + "</center></td>";
+                    html += "   <td><center>" + this.fechaValidacion + "</center></td>";
                     html += "</tr>";
                     $("#tPagadas").append(html);
                 });
@@ -85,7 +89,7 @@ function loadMultasPagadas() {
                 $("#tPagadas").html(null);
                 var html = "";
                 html += "<tr>";
-                html += "   <td colspan='6'><center class='text-danger font-weight-bolder'>" + data.mensaje + "</center></td>";
+                html += "   <td colspan='6'><center class='text-danger font-weight-bolder'>" + BiblioTrackHttp.escapeHtml(data.mensaje) + "</center></td>";
                 html += "</tr>";
                 $("#tPagadas").append(html);
             }
@@ -100,10 +104,10 @@ function getBadge(estado) {
         case "Pagada":
             badge = '<span class="badge bg-success text-white">' + estado + '</span>'
             break;
-        case "No Pagada":
+        case "por Aprobar":
             badge = '<span class="badge bg-danger text-white">' + estado + '</span>'
             break;
-        case "Pendiente":
+        case "Generada":
             badge = '<span class="badge bg-warning text-black">' + estado + '</span>'
             break;
     }

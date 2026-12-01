@@ -16,7 +16,8 @@ function setMenu() {
         var api = localStorage.getItem('apiURL');
 
         var html = "";
-        $.ajax({
+        BiblioTrackHttp.request({
+            requireData: true,
             type: 'POST',
             url: api + 'Authentication/GetMenu',
             contentType: "Application/json",
@@ -106,7 +107,7 @@ function setMenu() {
                     $("#renderedMenu").html(html);
                 }
                 else {
-                    alertify.error(data.mensaje);
+                    BiblioTrackHttp.showError({ responseJSON: data });
                 }
             }
         });
@@ -114,24 +115,32 @@ function setMenu() {
 }
 
 function setUserInfo() {
-    var userName = localStorage.getItem("User").toString();
+    var userName = localStorage.getItem("User") || "";
     $("#userName").text(userName);
 }
 
 function logOut(Url) {
     var api = localStorage.getItem('apiURL');
     var Obj = { Usuario: localStorage.getItem("User") };
-    $.ajax({
+    BiblioTrackHttp.request({
         type: 'POST',
         url: api + 'Authentication/LogOut',
         contentType: "Application/json",
         data: JSON.stringify(Obj),
         success: function (data) {
-            $.ajax({
+            if (data.resultado !== 1) {
+                BiblioTrackHttp.showError({ responseJSON: data });
+                return;
+            }
+            BiblioTrackHttp.request({
                 type: 'GET',
                 url: Url,
                 data: JSON.stringify(Obj),
                 success: function (data) {
+                    if (data.resultado !== 1) {
+                        BiblioTrackHttp.showError({ responseJSON: data });
+                        return;
+                    }
                     localStorage.clear();
                     window.location = "../../../";
                 }
@@ -142,11 +151,12 @@ function logOut(Url) {
 
 function gourl(hash) {
     if (hash == '') {
-        window.location.href = '/Budgeter';
+        window.location.href = '/SysBiblioteca';
     }
     else {
         window.location.hash = hash;
-        $.ajax({
+        BiblioTrackHttp.request({
+            expectReply: false,
             type: "GET",
             url: hash,
             data: "",
@@ -163,6 +173,9 @@ function gourl(hash) {
             success: function (data) {
                 $("#mainContainer").html(null);
                 $("#mainContainer").html(data);
+            },
+            error: function (data) {
+                $('#mainContainer').empty().append($('<p>', { class: 'text-danger', text: BiblioTrackHttp.message(data) }));
             }
         });
     }

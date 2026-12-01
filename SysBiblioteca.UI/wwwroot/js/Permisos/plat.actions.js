@@ -12,7 +12,8 @@ $("#btnSave").click(function () {
         var api = localStorage.getItem('apiURL');
         $("#dataAplicacion").addClass('was-validated');
 
-        $.ajax({
+        BiblioTrackHttp.request({
+            requireData: true,
             type: 'POST',
             url: api + 'Aplicaciones/SaveAplicacion',
             contentType: "Application/json",
@@ -22,7 +23,7 @@ $("#btnSave").click(function () {
                     Swal.fire({
                         title: 'Exito',
                         icon: "success",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 2000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -47,7 +48,7 @@ $("#btnSave").click(function () {
                     Swal.fire({
                         title: 'Error',
                         icon: "warning",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 1000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -79,7 +80,7 @@ $("#btnEdit").click(function () {
         var api = localStorage.getItem('apiURL');
         $("#dataAplicacion").addClass('was-validated');
 
-        $.ajax({
+        BiblioTrackHttp.request({
             type: 'POST',
             url: api + 'Aplicaciones/UpdateAplicacion',
             contentType: "Application/json",
@@ -89,7 +90,7 @@ $("#btnEdit").click(function () {
                     Swal.fire({
                         title: 'Exito',
                         icon: "success",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 2000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -111,7 +112,7 @@ $("#btnEdit").click(function () {
                     Swal.fire({
                         title: 'Error',
                         icon: "warning",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 1000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -151,7 +152,7 @@ function deactivateApp(IdAplicacion) {
             };
             var api = localStorage.getItem('apiURL');
 
-            $.ajax({
+            BiblioTrackHttp.request({
                 type: 'POST',
                 url: api + 'Aplicaciones/Deactivate',
                 contentType: "Application/json",
@@ -161,7 +162,7 @@ function deactivateApp(IdAplicacion) {
                         Swal.fire({
                             title: 'Exito',
                             icon: "success",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 1000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -176,7 +177,7 @@ function deactivateApp(IdAplicacion) {
                         Swal.fire({
                             title: 'Error',
                             icon: "warning",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 1000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -214,7 +215,7 @@ function activateApp(IdAplicacion) {
             };
             var api = localStorage.getItem('apiURL');
 
-            $.ajax({
+            BiblioTrackHttp.request({
                 type: 'POST',
                 url: api + 'Aplicaciones/Activate',
                 contentType: "Application/json",
@@ -224,7 +225,7 @@ function activateApp(IdAplicacion) {
                         Swal.fire({
                             title: 'Exito',
                             icon: "success",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 1000,
                             timerProgressBar: true,
                             didOpen: () => {
@@ -239,7 +240,7 @@ function activateApp(IdAplicacion) {
                         Swal.fire({
                             title: 'Error',
                             icon: "warning",
-                            html: data.mensaje,
+                            text: data.mensaje,
                             timer: 1000,
                             timerProgressBar: true,
                             didOpen: () => {

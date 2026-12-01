@@ -36,7 +36,7 @@ $("#btnCargar").click(function () {
         };
         var api = localStorage.getItem('apiURL');
 
-        $.ajax({
+        BiblioTrackHttp.request({
             type: 'POST',
             url: api + 'Multas/UploadInvoce',
             contentType: "Application/json",
@@ -46,7 +46,7 @@ $("#btnCargar").click(function () {
                     Swal.fire({
                         title: 'Exito',
                         icon: "success",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 5000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -61,7 +61,7 @@ $("#btnCargar").click(function () {
                     Swal.fire({
                         title: 'Error',
                         icon: "warning",
-                        html: data.mensaje,
+                        text: data.mensaje,
                         timer: 5000,
                         timerProgressBar: true,
                         didOpen: () => {
@@ -71,16 +71,7 @@ $("#btnCargar").click(function () {
                 }
             },
             error: function (data) {
-                Swal.fire({
-                    title: 'Error',
-                    icon: "warning",
-                    html: "Ocurrió un error, intente nuevamente",
-                    timer: 5000,
-                    timerProgressBar: true,
-                    didOpen: () => {
-                        Swal.showLoading();
-                    },
-                });
+                BiblioTrackHttp.showError(data);
             }
         });
     }
@@ -107,19 +98,26 @@ function getMulta(IdMulta) {
     };
     var api = localStorage.getItem('apiURL');
 
-    $.ajax({
+    BiblioTrackHttp.request({
+        requireData: true,
         type: 'POST',
         url: api + 'Multas/GetInvoce',
         contentType: "Application/json",
         data: JSON.stringify(Obj),
         success: function (data) {
             if (data.resultado == 1) {
-                $('#staticFine').modal('show');
-
                 $('#IdMulta').val(data.datos.idMulta);
-                $('#DiasRetraso').val(data.datos.idMulta);
-                $('#dollars').val(String(data.datos.monto).split('.')[0]);
-                $('#cents').html('.' + String(data.datos.monto).split('.')[1]);
+                $('#DiasRetraso').val(data.datos.diasRetraso);
+                const valorMonetario = data.datos.monto;
+                const monto = Number(valorMonetario);
+                if (valorMonetario == null || String(valorMonetario).trim() === '' || !Number.isFinite(monto) || monto < 0) {
+                    Swal.fire({ icon: 'error', text: 'El monto de la multa no es válido.' });
+                    return;
+                }
+                const [dolares, centavos] = monto.toFixed(2).split('.');
+                $('#dollars').val(dolares);
+                $('#cents').text('.' + centavos);
+                $('#staticFine').modal('show');
 
                 $('#Libro').val(data.datos.libro).attr("disabled", true);
                 var img = $('<img>').attr('src', data.datos.fotoLibro);
@@ -132,7 +130,7 @@ function getMulta(IdMulta) {
                 Swal.fire({
                     title: 'Error',
                     icon: "warning",
-                    html: data.mensaje,
+                    text: data.mensaje,
                     timer: 1000,
                     timerProgressBar: true,
                     didOpen: () => {

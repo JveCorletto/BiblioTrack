@@ -3,15 +3,19 @@ $(document).ready(function () {
 });
 
 function validateVista() {
+    if (!localStorage.getItem("UserToken")) {
+        window.location = "/";
+        return;
+    }
     var api = localStorage.getItem('apiURL');
     var pkg = {
         Token: localStorage.getItem("UserToken"),
         URL: window.location.hash.replace('#', '')
     };
 
-    $.ajax({
+    BiblioTrackHttp.request({
         type: 'POST',
-        url: api + 'Authentication/GetMenu',
+        url: api + 'Authentication/ValidateView',
         contentType: "Application/json",
         data: JSON.stringify(pkg),
         success: function (data) {
@@ -28,6 +32,9 @@ function validateVista() {
             else {
                 window.location = "../../../";
             }
+        },
+        error: function (data) {
+            $('#mainContainer').empty().append($('<p>', { class: 'text-danger', text: BiblioTrackHttp.message(data) }));
         }
     });
 }
@@ -73,7 +80,7 @@ $('#btnEditionEditoriales').click(function () {
 
     $('#Editorial').attr("disabled", false);
 
-    $("#tituloModalEditoriales").html("Edición de la Editorial");
+    $("#tituloModalEditoriales").html("EdiciÃ³n de la Editorial");
 });
 
 function resetFormGenerosLiterarios() {
@@ -86,7 +93,7 @@ function resetFormGenerosLiterarios() {
 
     $('#Genero').attr("disabled", false);
 
-    $("#tituloModalGenerosLiterarios").text("Nuevo Género Literario");
+    $("#tituloModalGenerosLiterarios").text("Nuevo GÃ©nero Literario");
 }
 
 $('#btnEditionGenerosLiterarios').click(function () {
@@ -95,5 +102,5 @@ $('#btnEditionGenerosLiterarios').click(function () {
 
     $('#Genero').attr("disabled", false);
 
-    $("#tituloModalGenerosLiterarios").html("Edición del Género Literario");
+    $("#tituloModalGenerosLiterarios").html("EdiciÃ³n del GÃ©nero Literario");
 });
