@@ -1,0 +1,20 @@
+# BiblioTrack — Licencia de uso para evaluación académica
+
+Copyright © 2026 — Titulares de BiblioTrack. Todos los derechos reservados.
+
+El presente software y su código fuente se proporcionan exclusivamente para fines de instalación, revisión, demostración, mantenimiento de prueba y evaluación académica del proyecto correspondiente al Grupo 10, ciclo II-2026, de la Universidad Francisco Gavidia.
+
+La entrega de este software no constituye una cesión de los derechos de propiedad intelectual ni una transferencia de su titularidad.
+
+Salvo autorización expresa y escrita de los titulares de los derechos, no se autoriza:
+
+- La explotación comercial del software.
+- Su distribución a terceros para fines distintos de la evaluación académica.
+- La publicación no autorizada de su código fuente.
+- Su reutilización en otros proyectos ajenos a la evaluación.
+- La eliminación de los avisos de autoría y propiedad intelectual.
+- La atribución de la autoría del proyecto a personas que no participaron en su creación.
+
+Estas condiciones se aplican al código y materiales originales cuyos derechos correspondan a los titulares de BiblioTrack. Los componentes de terceros conservan sus respectivas licencias.
+
+Los derechos no concedidos expresamente quedan reservados a sus respectivos titulares, sin perjuicio de las excepciones establecidas por la legislación aplicable.
